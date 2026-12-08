@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -163,6 +164,21 @@ section{
     margin-bottom:10px;
 }
 
+/* Featured Projects */
+
+.featured-project{
+    margin-bottom:35px;
+}
+
+.project-description{
+    line-height:1.8;
+}
+
+.project-details{
+    margin-top:20px;
+    line-height:1.8;
+}
+
 /* Carousel */
 
 .carousel{
@@ -174,6 +190,7 @@ section{
 .project-image{
     width:100%;
     border-radius:15px;
+    display:block;
 }
 
 .prev,
@@ -188,6 +205,7 @@ section{
     cursor:pointer;
     border-radius:50%;
     box-shadow:0 2px 10px rgba(0,0,0,0.2);
+    z-index:2;
 }
 
 .prev{
@@ -223,26 +241,38 @@ footer{
     margin-top:50px;
 }
 
+/* Responsive Design */
+
 @media(max-width:768px){
 
-.hero{
-    flex-direction:column;
-    text-align:center;
-}
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
 
-.hero-text h1{
-    font-size:40px;
-}
+    .hero-text h1{
+        font-size:40px;
+    }
 
-.hero-image img{
-    width:250px;
-    height:250px;
-}
+    .hero-image img{
+        width:250px;
+        height:250px;
+    }
 
-nav{
-    flex-direction:column;
-    gap:15px;
-}
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+    }
+
+    section{
+        padding:60px 6%;
+    }
 
 }
 
@@ -252,12 +282,15 @@ nav{
 
 <body>
 
+<!-- Navigation -->
+
 <nav>
+
     <div class="logo">
-    <img src="logo.png" alt="Logo">
-    <span>Shania Molo</span>
-</div>
-    
+        <img src="logo.png" alt="Logo">
+        <span>Shania Molo</span>
+    </div>
+
     <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
@@ -265,11 +298,15 @@ nav{
         <li><a href="#project">Project</a></li>
         <li><a href="#contact">Contact</a></li>
     </ul>
+
 </nav>
+
+<!-- Hero Section -->
 
 <div class="hero">
 
     <div class="hero-text">
+
         <h1>Hello, I'm Shania!</h1>
 
         <h2>BS Information Systems Student</h2>
@@ -281,6 +318,7 @@ nav{
         </p>
 
         <a href="#project" class="btn">View Project</a>
+
     </div>
 
     <div class="hero-image">
@@ -289,167 +327,321 @@ nav{
 
 </div>
 
+<!-- About Section -->
+
 <section id="about">
 
-<h2 class="section-title">About Me</h2>
+    <h2 class="section-title">About Me</h2>
 
-<div class="card">
-<p>
-Hello! I'm Shai, a lifelong learner with a passion for discovering new things and embracing new experiences. 
-I enjoy recreational activities that keep me active, engaged, and motivated. My curiosity and enthusiasm for 
-learning inspire me to continuously develop my skills, explore different interests, and take on new challenges. 
-I believe that growth comes from stepping beyond what is familiar and being open to opportunities that help shape who I am.
-</p>
-</div>
+    <div class="card">
+
+        <p>
+            Hello! I'm Shai, a lifelong learner with a passion for discovering new things and embracing new experiences.
+            I enjoy recreational activities that keep me active, engaged, and motivated. My curiosity and enthusiasm for
+            learning inspire me to continuously develop my skills, explore different interests, and take on new challenges.
+            I believe that growth comes from stepping beyond what is familiar and being open to opportunities that help shape who I am.
+        </p>
+
+    </div>
 
 </section>
+
+<!-- Skills Section -->
 
 <section id="skills">
 
-<h2 class="section-title">Skills</h2>
+    <h2 class="section-title">Skills</h2>
 
-<div class="grid">
+    <div class="grid">
 
-<div class="card">
-<h3>Java Programming</h3>
-<p>Developing desktop applications and system projects.</p>
-</div>
+        <div class="card">
+            <h3>Java Programming</h3>
+            <p>Developing desktop applications and system projects.</p>
+        </div>
 
-<div class="card">
-<h3>MySQL</h3>
-<p>Database creation and management.</p>
-</div>
+        <div class="card">
+            <h3>MySQL</h3>
+            <p>Database creation and management.</p>
+        </div>
 
-<div class="card">
-<h3>CSS NC II</h3>
-<p>Computer servicing and troubleshooting.</p>
-</div>
+        <div class="card">
+            <h3>CSS NC II</h3>
+            <p>Computer servicing and troubleshooting.</p>
+        </div>
 
-<div class="card">
-<h3>System Design</h3>
-<p>Use Case, Activity Diagrams, and System Analysis.</p>
-</div>
+        <div class="card">
+            <h3>System Design</h3>
+            <p>Use Case, Activity Diagrams, and System Analysis.</p>
+        </div>
 
-<div class="card">
-<h3>UI/UX Design</h3>
-<p>Creating user-friendly interfaces.</p>
-</div>
+        <div class="card">
+            <h3>UI/UX Design</h3>
+            <p>Creating user-friendly interfaces.</p>
+        </div>
 
-</div>
+    </div>
 
 </section>
+
+<!-- Certificates Section -->
 
 <section id="certificates">
 
-<h2 class="section-title">Certificates</h2>
+    <h2 class="section-title">Certificates</h2>
 
-<div class="grid">
+    <div class="grid">
 
-<div class="card">
-<img src="nc2.jpg" alt="CSS NC II">
-<h3>CSS NC II Certificate</h3>
-</div>
+        <div class="card">
+            <img src="nc2.jpg" alt="CSS NC II">
+            <h3>CSS NC II Certificate</h3>
+        </div>
 
-<div class="card">
-<img src="bytefest.jpg" alt="ByteFest">
-<h3>ByteFest Certificate-Bench Yelling Champion</h3>
-</div>
+        <div class="card">
+            <img src="bytefest.jpg" alt="ByteFest">
+            <h3>ByteFest Certificate-Bench Yelling Champion</h3>
+        </div>
 
-<div class="card">
-<img src="filmfest.jpg" alt="Film Fest">
-<h3>Film Fest Certificate</h3>
-</div>
+        <div class="card">
+            <img src="filmfest.jpg" alt="Film Fest">
+            <h3>Film Fest Certificate</h3>
+        </div>
 
-</div>
+    </div>
 
 </section>
+
+<!-- Featured Projects Section -->
 
 <section id="project">
 
-<h2 class="section-title">Featured Project</h2>
+    <h2 class="section-title">Featured Projects</h2>
 
-<div class="card">
+    <!-- PROJECT 1: GATCHALIAN APARTMENT -->
 
-<div class="carousel">
+    <div class="card featured-project">
 
-<button class="prev" onclick="changeSlide(-1)">❮</button>
+        <div class="carousel">
 
-<img id="projectSlide" src="ss1.jpg" class="project-image">
+            <button class="prev" onclick="changeSlide('apartment', -1)">❮</button>
 
-<button class="next" onclick="changeSlide(1)">❯</button>
+            <img id="apartmentSlide"
+                 src="ss1.jpg"
+                 class="project-image"
+                 alt="Gatchalian Apartment Management System">
 
-</div>
+            <button class="next" onclick="changeSlide('apartment', 1)">❯</button>
 
-<br>
+        </div>
 
-<h3>Gatchalian Apartment Management System</h3>
+        <br>
 
-<p>
-Computer Programming 2 System Project designed to manage tenants,
-rooms, reservations, and payments.
-</p>
+        <h3>Gatchalian Apartment Management System</h3>
 
-<br>
+        <p class="project-description">
+            Computer Programming 2 System Project designed to manage tenants,
+            rooms, reservations, and payments.
+        </p>
 
-<p>
-<b>Proponents:</b><br>
-Judiel Michaella Protasio<br>
-Alexis Ompod Jr.<br>
-Shania Molo
-</p>
+        <div class="project-details">
 
-</div>
+            <p>
+                <b>Proponents:</b><br>
+                Judiel Michaella Protasio<br>
+                Alexis Ompod Jr.<br>
+                Shania Molo
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- PROJECT 2: RUN MIL -->
+
+    <div class="card featured-project">
+
+        <div class="carousel">
+
+            <button class="prev" onclick="changeSlide('runmil', -1)">❮</button>
+
+            <img id="runmilSlide"
+                 src="runmil1.jpg"
+                 class="project-image"
+                 alt="RUN MIL Project">
+
+            <button class="next" onclick="changeSlide('runmil', 1)">❯</button>
+
+        </div>
+
+        <br>
+
+        <h3>RUN MIL</h3>
+
+        <p class="project-description">
+            Academic project showcasing the RUN MIL system.
+            This featured section presents its project interface,
+            development, and related outputs.
+        </p>
+
+        <div class="project-details">
+
+            <p>
+                <b>Project:</b> RUN MIL
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- PROJECT 3: CISCO INFRASTRUCTURE DESIGN -->
+
+    <div class="card featured-project">
+
+        <div class="carousel">
+
+            <button class="prev" onclick="changeSlide('cisco', -1)">❮</button>
+
+            <img id="ciscoSlide"
+                 src="cisco1.jpg"
+                 class="project-image"
+                 alt="Cisco Infrastructure Design">
+
+            <button class="next" onclick="changeSlide('cisco', 1)">❯</button>
+
+        </div>
+
+        <br>
+
+        <h3>Cisco Infrastructure Design</h3>
+
+        <p class="project-description">
+            Network infrastructure design and simulation for a beach resort
+            using Cisco Packet Tracer. The project demonstrates network
+            topology, device connections, and network configuration.
+        </p>
+
+        <div class="project-details">
+
+            <p>
+                <b>Tools Used:</b><br>
+                Cisco Packet Tracer<br>
+                Network Design and Simulation
+            </p>
+
+        </div>
+
+    </div>
 
 </section>
+
+<!-- Contact Section -->
 
 <section id="contact">
 
-<h2 class="section-title">Contact</h2>
+    <h2 class="section-title">Contact</h2>
 
-<div class="contact-box">
+    <div class="contact-box">
 
-<p><b>Facebook:</b> Shania Molo</p>
-<br>
-<p><b>College Email:</b> molo.shania@dnsc.edu.ph</p>
+        <p><b>Facebook:</b> Shania Molo</p>
 
-</div>
+        <br>
+
+        <p><b>College Email:</b> molo.shania@dnsc.edu.ph</p>
+
+    </div>
 
 </section>
 
+<!-- Footer -->
+
 <footer>
-© 2026 Shania Molo | Portfolio
+    © 2026 Shania Molo | Portfolio
 </footer>
+
+<!-- Image Carousel Script -->
 
 <script>
 
-const slides = [
-    "ss1.jpg",
-    "ss2.jpg",
-    "ss3.jpg",
-    "ss4.jpg",
-    "ss5.jpg",
-    "ss6.jpg",
-    "ss7.jpg"
-];
+// Images for each featured project
 
-let currentSlide = 0;
+const projectSlides = {
 
-function changeSlide(direction){
+    // Gatchalian Apartment: 7 images
 
-    currentSlide += direction;
+    apartment: [
+        "ss1.jpg",
+        "ss2.jpg",
+        "ss3.jpg",
+        "ss4.jpg",
+        "ss5.jpg",
+        "ss6.jpg",
+        "ss7.jpg"
+    ],
 
-    if(currentSlide >= slides.length){
-        currentSlide = 0;
+    // RUN MIL: 10 images
+
+    runmil: [
+        "runmil1.jpg",
+        "runmil2.jpg",
+        "runmil3.jpg",
+        "runmil4.jpg",
+        "runmil5.jpg",
+        "runmil6.jpg",
+        "runmil7.jpg",
+        "runmil8.jpg",
+        "runmil9.jpg",
+        "runmil10.jpg"
+    ],
+
+    // Cisco Infrastructure Design: 5 images
+
+    cisco: [
+        "cisco1.jpg",
+        "cisco2.jpg",
+        "cisco3.jpg",
+        "cisco4.jpg",
+        "cisco5.jpg"
+    ]
+
+};
+
+// Track each project's current image separately
+
+const currentSlides = {
+    apartment: 0,
+    runmil: 0,
+    cisco: 0
+};
+
+// Change project images
+
+function changeSlide(project, direction){
+
+    const slides = projectSlides[project];
+
+    currentSlides[project] += direction;
+
+    if(currentSlides[project] >= slides.length){
+        currentSlides[project] = 0;
     }
 
-    if(currentSlide < 0){
-        currentSlide = slides.length - 1;
+    if(currentSlides[project] < 0){
+        currentSlides[project] = slides.length - 1;
     }
 
-    document.getElementById("projectSlide").src = slides[currentSlide];
+    document.getElementById(project + "Slide").src =
+        slides[currentSlides[project]];
+
 }
 
-setInterval(() => changeSlide(1), 3000);
+// Automatically rotate each project's images every 3 seconds
+
+setInterval(() => {
+
+    changeSlide("apartment", 1);
+    changeSlide("runmil", 1);
+    changeSlide("cisco", 1);
+
+}, 3000);
 
 </script>
 
