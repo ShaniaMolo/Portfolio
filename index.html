@@ -1,595 +1,2454 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shania Molo — BS Information Systems student passionate about UI/UX design, animation, programming, and information systems.">
+<meta name="theme-color" content="#f6f9f4">
 
 <title>Shania Molo | Portfolio</title>
 
-<style>
+<link rel="icon" href="logo.png">
 
-*{
+<!-- Fonts: Fraunces (headings) + Plus Jakarta Sans (body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   1. DESIGN TOKENS
+   Change colors, fonts, and spacing here in one place.
+   ========================================================= */
+:root{
+    /* Colors */
+    --bg:        #f6f9f4;
+    --surface:   #ffffff;
+    --sage-50:   #eef4eb;
+    --sage-100:  #e0ebdb;
+    --sage-200:  #c8dbc0;
+    --sage-300:  #a7c49c;
+    --sage-500:  #6f9a66;
+    --sage-600:  #55804f;
+    --sage-700:  #3d6340;
+    --ink:       #1e2b22;
+    --muted:     #5c6b60;
+    --line:      rgba(61, 99, 64, 0.12);
+
+    /* Fonts */
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body:    'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+
+    /* Shape & depth */
+    --radius-sm: 12px;
+    --radius:    20px;
+    --radius-lg: 32px;
+    --shadow-sm: 0 2px 8px rgba(30, 43, 34, 0.04);
+    --shadow:    0 10px 30px -12px rgba(30, 60, 35, 0.18);
+    --shadow-lg: 0 24px 60px -20px rgba(30, 60, 35, 0.28);
+
+    /* Motion */
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Layout */
+    --container: 1160px;
+    --nav-h: 76px;
+}
+
+/* =========================================================
+   2. BASE / RESET
+   ========================================================= */
+*,
+*::before,
+*::after{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:'Segoe UI',sans-serif;
 }
 
 html{
     scroll-behavior:smooth;
+    scroll-padding-top:var(--nav-h);
 }
 
 body{
-    background:#f8fffb;
-    color:#333;
+    font-family:var(--font-body);
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
 }
 
-/* Navigation */
+img{
+    max-width:100%;
+    display:block;
+}
 
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+button{
+    font:inherit;
+    cursor:pointer;
+    border:none;
+    background:none;
+    color:inherit;
+}
+
+::selection{
+    background:var(--sage-200);
+    color:var(--ink);
+}
+
+:focus-visible{
+    outline:2px solid var(--sage-600);
+    outline-offset:3px;
+    border-radius:6px;
+}
+
+.container{
+    width:min(var(--container), 90%);
+    margin-inline:auto;
+}
+
+/* =========================================================
+   3. SCROLL PROGRESS BAR (top of page)
+   ========================================================= */
+.scroll-progress{
+    position:fixed;
+    top:0;
+    left:0;
+    height:3px;
+    width:100%;
+    background:linear-gradient(90deg, var(--sage-300), var(--sage-600));
+    transform-origin:left;
+    transform:scaleX(0);
+    z-index:1100;
+}
+
+/* =========================================================
+   4. NAVIGATION
+   ========================================================= */
 nav{
     position:fixed;
     top:0;
-    width:100%;
-    background:white;
-    padding:18px 10%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    left:0;
+    right:0;
+    height:var(--nav-h);
     z-index:1000;
+    transition:background 0.4s var(--ease), box-shadow 0.4s var(--ease), height 0.4s var(--ease);
+}
+
+/* Added by JavaScript after you scroll a little */
+nav.scrolled{
+    --nav-h: 64px;
+    background:rgba(246, 249, 244, 0.78);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 var(--line), var(--shadow-sm);
+}
+
+.nav-inner{
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
 }
 
 .logo{
     display:flex;
     align-items:center;
     gap:12px;
-    color:#4CAF50;
-    font-size:24px;
-    font-weight:bold;
+    font-family:var(--font-display);
+    font-size:22px;
+    font-weight:600;
+    color:var(--sage-700);
 }
 
 .logo img{
-    width:45px;
-    height:45px;
+    width:42px;
+    height:42px;
     border-radius:50%;
     object-fit:cover;
+    box-shadow:0 0 0 3px var(--surface), 0 0 0 4px var(--sage-200);
+    transition:transform 0.5s var(--ease);
 }
 
-nav ul{
+.logo:hover img{
+    transform:rotate(-8deg) scale(1.05);
+}
+
+.nav-links{
     display:flex;
     list-style:none;
-    gap:25px;
+    gap:6px;
+    padding:6px;
+    background:rgba(255, 255, 255, 0.6);
+    border:1px solid var(--line);
+    border-radius:999px;
 }
 
-nav a{
-    text-decoration:none;
-    color:#333;
+.nav-links a{
+    position:relative;
+    display:block;
+    padding:8px 18px;
+    font-size:14.5px;
     font-weight:600;
+    color:var(--muted);
+    border-radius:999px;
+    transition:color 0.3s var(--ease), background 0.3s var(--ease);
 }
 
-nav a:hover{
-    color:#4CAF50;
+.nav-links a:hover{
+    color:var(--sage-700);
 }
 
-/* Hero Section */
+/* The section you are currently viewing */
+.nav-links a.active{
+    color:var(--surface);
+    background:var(--sage-600);
+}
 
+/* Hamburger button (mobile only) */
+.menu-toggle{
+    display:none;
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:var(--surface);
+    border:1px solid var(--line);
+    position:relative;
+}
+
+.menu-toggle span{
+    position:absolute;
+    left:13px;
+    width:18px;
+    height:2px;
+    background:var(--ink);
+    border-radius:2px;
+    transition:transform 0.4s var(--ease), opacity 0.3s;
+}
+
+.menu-toggle span:nth-child(1){ top:16px; }
+.menu-toggle span:nth-child(2){ top:21px; }
+.menu-toggle span:nth-child(3){ top:26px; }
+
+.menu-toggle.open span:nth-child(1){ transform:translateY(5px) rotate(45deg); }
+.menu-toggle.open span:nth-child(2){ opacity:0; }
+.menu-toggle.open span:nth-child(3){ transform:translateY(-5px) rotate(-45deg); }
+
+/* =========================================================
+   5. SHARED: BUTTONS, SECTION HEADINGS, TAGS
+   ========================================================= */
+.btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 28px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:15px;
+    transition:transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background 0.3s;
+}
+
+.btn svg{
+    width:18px;
+    height:18px;
+    transition:transform 0.4s var(--ease);
+}
+
+.btn-primary{
+    background:var(--sage-600);
+    color:white;
+    box-shadow:0 10px 24px -10px rgba(61, 99, 64, 0.6);
+}
+
+.btn-primary:hover{
+    background:var(--sage-700);
+    transform:translateY(-3px);
+    box-shadow:0 16px 30px -12px rgba(61, 99, 64, 0.7);
+}
+
+.btn-primary:hover svg{
+    transform:translateX(4px);
+}
+
+.btn-ghost{
+    background:var(--surface);
+    color:var(--sage-700);
+    border:1px solid var(--line);
+}
+
+.btn-ghost:hover{
+    transform:translateY(-3px);
+    border-color:var(--sage-300);
+    box-shadow:var(--shadow);
+}
+
+section{
+    padding:120px 0;
+    position:relative;
+}
+
+.section-head{
+    text-align:center;
+    max-width:620px;
+    margin:0 auto 60px;
+}
+
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--sage-600);
+    margin-bottom:14px;
+}
+
+.eyebrow::before{
+    content:"";
+    width:22px;
+    height:2px;
+    background:currentColor;
+    border-radius:2px;
+}
+
+.section-title{
+    font-family:var(--font-display);
+    font-weight:500;
+    font-size:clamp(34px, 4.5vw, 48px);
+    line-height:1.15;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+}
+
+.section-title em{
+    font-style:italic;
+    color:var(--sage-600);
+}
+
+.section-sub{
+    margin-top:14px;
+    color:var(--muted);
+}
+
+.tag{
+    display:inline-block;
+    padding:5px 12px;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--sage-700);
+    background:var(--sage-50);
+    border:1px solid var(--sage-100);
+    border-radius:999px;
+}
+
+/* =========================================================
+   6. SCROLL REVEAL ANIMATIONS
+   Add class="reveal" to any element to fade/slide it in.
+   ========================================================= */
+.reveal{
+    opacity:0;
+    transform:translateY(36px);
+    transition:opacity 0.9s var(--ease), transform 0.9s var(--ease);
+    transition-delay:var(--delay, 0s);
+}
+
+.reveal.from-left{ transform:translateX(-40px); }
+.reveal.from-right{ transform:translateX(40px); }
+.reveal.zoom{ transform:scale(0.94); }
+
+.reveal.visible{
+    opacity:1;
+    transform:none;
+}
+
+/* =========================================================
+   7. HERO
+   ========================================================= */
 .hero{
     min-height:100vh;
     display:flex;
     align-items:center;
-    justify-content:space-between;
-    padding:120px 10%;
-    gap:80px;
+    padding:calc(var(--nav-h) + 40px) 0 80px;
+    position:relative;
+    overflow:hidden;
 }
 
-.hero-text{
-    flex:1;
+/* Soft floating color blobs behind the hero */
+.blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(60px);
+    opacity:0.55;
+    pointer-events:none;
+    animation:drift 18s ease-in-out infinite alternate;
+}
+
+.blob-1{
+    width:460px; height:460px;
+    background:var(--sage-200);
+    top:-120px; right:-80px;
+}
+
+.blob-2{
+    width:340px; height:340px;
+    background:#e9f1d8;
+    bottom:-60px; left:-100px;
+    animation-delay:-6s;
+}
+
+.blob-3{
+    width:220px; height:220px;
+    background:#dcebe6;
+    top:40%; left:45%;
+    animation-delay:-12s;
+}
+
+@keyframes drift{
+    0%   { transform:translate(0, 0) scale(1); }
+    50%  { transform:translate(30px, -40px) scale(1.08); }
+    100% { transform:translate(-20px, 20px) scale(0.96); }
+}
+
+/* Faint dotted grid texture */
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:radial-gradient(var(--sage-200) 1px, transparent 1px);
+    background-size:28px 28px;
+    mask-image:radial-gradient(ellipse at center, black 20%, transparent 70%);
+    -webkit-mask-image:radial-gradient(ellipse at center, black 20%, transparent 70%);
+    opacity:0.6;
+    pointer-events:none;
+}
+
+.hero-inner{
+    position:relative;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    align-items:center;
+    gap:60px;
+}
+
+.status-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:8px 16px 8px 12px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:999px;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--sage-700);
+    box-shadow:var(--shadow-sm);
+    margin-bottom:26px;
+}
+
+.status-pill .dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--sage-500);
+    box-shadow:0 0 0 0 rgba(111, 154, 102, 0.5);
+    animation:pulse 2.2s infinite;
+}
+
+@keyframes pulse{
+    0%   { box-shadow:0 0 0 0 rgba(111, 154, 102, 0.5); }
+    70%  { box-shadow:0 0 0 10px rgba(111, 154, 102, 0); }
+    100% { box-shadow:0 0 0 0 rgba(111, 154, 102, 0); }
 }
 
 .hero-text h1{
-    font-size:55px;
-    color:#2E7D32;
+    font-family:var(--font-display);
+    font-weight:500;
+    font-size:clamp(44px, 6.5vw, 78px);
+    line-height:1.05;
+    letter-spacing:-0.02em;
+}
+
+/* Each word of the heading animates in one after another */
+.hero-text h1 .word{
+    display:inline-block;
+    opacity:0;
+    transform:translateY(40px) rotate(3deg);
+    animation:wordIn 1s var(--ease) forwards;
+}
+
+@keyframes wordIn{
+    to{ opacity:1; transform:none; }
+}
+
+.hero-text h1 .name{
+    font-style:italic;
+    color:var(--sage-600);
+    position:relative;
+}
+
+/* Hand-drawn underline under the name */
+.hero-text h1 .name svg{
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:100%;
+    height:14px;
+    overflow:visible;
+}
+
+.hero-text h1 .name svg path{
+    stroke:var(--sage-300);
+    stroke-width:5;
+    fill:none;
+    stroke-linecap:round;
+    stroke-dasharray:300;
+    stroke-dashoffset:300;
+    animation:draw 1.2s 1.1s var(--ease) forwards;
+}
+
+@keyframes draw{
+    to{ stroke-dashoffset:0; }
 }
 
 .hero-text h2{
-    margin:15px 0;
-    color:#4CAF50;
+    margin:22px 0 8px;
+    font-size:clamp(18px, 2vw, 22px);
+    font-weight:600;
+    color:var(--sage-700);
+}
+
+/* Typing line */
+.typing{
+    font-size:17px;
+    color:var(--muted);
+    min-height:1.7em;
+    margin-bottom:22px;
+}
+
+.typing .typed{
+    color:var(--ink);
+    font-weight:600;
+}
+
+.typing .caret{
+    display:inline-block;
+    width:2px;
+    height:1.1em;
+    background:var(--sage-600);
+    margin-left:3px;
+    vertical-align:-3px;
+    animation:blink 1s steps(1) infinite;
+}
+
+@keyframes blink{
+    50%{ opacity:0; }
 }
 
 .hero-text p{
-    line-height:1.8;
+    max-width:560px;
+    color:var(--muted);
+    font-size:16.5px;
 }
 
-.btn{
-    display:inline-block;
-    margin-top:25px;
-    padding:12px 28px;
-    background:#4CAF50;
-    color:white;
-    text-decoration:none;
-    border-radius:8px;
+.hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:34px;
 }
 
-.hero-image{
-    flex:1;
-    text-align:center;
+/* Hero portrait */
+.hero-visual{
+    position:relative;
+    display:flex;
+    justify-content:center;
 }
 
-.hero-image img{
-    width:auto;
-    max-width:100%;
-    height:auto;
-    object-fit:cover;
-    border:none;
-    border-radius:30px;
+.portrait{
+    position:relative;
+    width:min(400px, 100%);
+    aspect-ratio:4 / 5;
 }
 
-/* Sections */
-
-section{
-    padding:80px 10%;
+/* Rotating dashed ring behind the photo */
+.portrait::before{
+    content:"";
+    position:absolute;
+    inset:-18px;
+    border:1.5px dashed var(--sage-300);
+    border-radius:44% 56% 52% 48% / 48% 44% 56% 52%;
+    animation:spin 40s linear infinite;
 }
 
-.section-title{
-    text-align:center;
-    margin-bottom:40px;
-    color:#2E7D32;
-    font-size:35px;
+@keyframes spin{
+    to{ transform:rotate(360deg); }
 }
 
-/* Cards */
-
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:25px;
-}
-
-.card{
-    background:white;
-    padding:25px;
-    border-radius:15px;
-    box-shadow:0 4px 15px rgba(0,0,0,0.06);
-}
-
-.card img{
+.portrait-frame{
+    position:relative;
     width:100%;
-    border-radius:10px;
-    margin-bottom:15px;
+    height:100%;
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    background:linear-gradient(160deg, var(--sage-100), var(--sage-50) 60%, #fff);
+    box-shadow:var(--shadow-lg);
 }
 
-.card h3{
-    color:#2E7D32;
-    margin-bottom:10px;
+.portrait-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
 }
 
-/* Featured Projects */
+/* Small floating skill chips around the portrait */
+.float-chip{
+    position:absolute;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 16px;
+    background:rgba(255, 255, 255, 0.88);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border:1px solid var(--line);
+    border-radius:14px;
+    font-size:13.5px;
+    font-weight:600;
+    box-shadow:var(--shadow);
+    animation:bob 6s ease-in-out infinite;
+    white-space:nowrap;
+}
 
-.featured-project{
-    margin-bottom:35px;
+.float-chip .chip-icon{
+    width:28px;
+    height:28px;
+    display:grid;
+    place-items:center;
+    border-radius:8px;
+    background:var(--sage-50);
+    color:var(--sage-600);
+}
+
+.float-chip .chip-icon svg{
+    width:16px;
+    height:16px;
+}
+
+.chip-1{ top:12%;  left:-14%; }
+.chip-2{ top:48%;  right:-16%; animation-delay:-2s; }
+.chip-3{ bottom:8%; left:-6%;  animation-delay:-4s; }
+
+@keyframes bob{
+    0%, 100% { transform:translateY(0); }
+    50%      { transform:translateY(-12px); }
+}
+
+/* "Scroll" mouse hint */
+.scroll-hint{
+    position:absolute;
+    bottom:28px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    font-size:11px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--muted);
+}
+
+.scroll-hint .mouse{
+    width:22px;
+    height:34px;
+    border:1.5px solid var(--sage-300);
+    border-radius:12px;
+    position:relative;
+}
+
+.scroll-hint .mouse::after{
+    content:"";
+    position:absolute;
+    top:7px;
+    left:50%;
+    width:3px;
+    height:7px;
+    margin-left:-1.5px;
+    border-radius:2px;
+    background:var(--sage-500);
+    animation:scrollDot 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollDot{
+    0%   { opacity:0; transform:translateY(0); }
+    40%  { opacity:1; }
+    100% { opacity:0; transform:translateY(10px); }
+}
+
+/* =========================================================
+   8. ABOUT
+   ========================================================= */
+.about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:28px;
+    align-items:stretch;
+}
+
+.about-card{
+    position:relative;
+    padding:48px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-sm);
+    overflow:hidden;
+}
+
+/* Large decorative quote mark */
+.about-card::before{
+    content:"\201C";
+    position:absolute;
+    top:-30px;
+    right:24px;
+    font-family:var(--font-display);
+    font-size:200px;
+    line-height:1;
+    color:var(--sage-50);
+    pointer-events:none;
+}
+
+.about-card h3{
+    position:relative;
+    font-family:var(--font-display);
+    font-weight:500;
+    font-size:28px;
+    margin-bottom:16px;
+}
+
+.about-card p{
+    position:relative;
+    color:var(--muted);
+    font-size:16.5px;
+}
+
+.facts{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+}
+
+.fact{
+    padding:26px;
+    background:linear-gradient(160deg, var(--surface), var(--sage-50));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    transition:transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+
+.fact:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--shadow);
+}
+
+.fact .num{
+    font-family:var(--font-display);
+    font-size:40px;
+    font-weight:500;
+    line-height:1;
+    color:var(--sage-700);
+}
+
+.fact .label{
+    margin-top:8px;
+    font-size:14px;
+    color:var(--muted);
+}
+
+.fact.wide{
+    grid-column:span 2;
+}
+
+.fact .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:12px;
+}
+
+/* =========================================================
+   9. SKILLS
+   ========================================================= */
+#skills{
+    background:linear-gradient(180deg, transparent, var(--sage-50) 30%, var(--sage-50) 70%, transparent);
+}
+
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(6, 1fr);
+    gap:22px;
+}
+
+/* 3 cards on the first row, 2 wider cards on the second */
+.skill-card{ grid-column:span 2; }
+.skill-card:nth-child(4),
+.skill-card:nth-child(5){ grid-column:span 3; }
+
+.skill-card{
+    position:relative;
+    padding:32px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    transition:transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.4s;
+    transform-style:preserve-3d;
+}
+
+/* Soft spotlight that follows the mouse (position set by JS) */
+.skill-card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(167, 196, 156, 0.18), transparent 60%);
+    opacity:0;
+    transition:opacity 0.4s;
+    pointer-events:none;
+}
+
+.skill-card:hover{
+    border-color:var(--sage-200);
+    box-shadow:var(--shadow-lg);
+}
+
+.skill-card:hover::after{
+    opacity:1;
+}
+
+.skill-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:26px;
+}
+
+.skill-icon{
+    width:56px;
+    height:56px;
+    display:grid;
+    place-items:center;
+    border-radius:16px;
+    background:var(--sage-50);
+    color:var(--sage-600);
+    transition:transform 0.6s var(--ease), background 0.4s, color 0.4s;
+}
+
+.skill-icon svg{
+    width:26px;
+    height:26px;
+}
+
+.skill-card:hover .skill-icon{
+    background:var(--sage-600);
+    color:white;
+    transform:rotate(-8deg) scale(1.08);
+}
+
+.skill-num{
+    font-family:var(--font-display);
+    font-size:15px;
+    color:var(--sage-300);
+}
+
+.skill-card .category{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--sage-500);
+}
+
+.skill-card h3{
+    font-family:var(--font-display);
+    font-weight:500;
+    font-size:24px;
+    margin:4px 0 8px;
+}
+
+.skill-card p{
+    color:var(--muted);
+    font-size:15px;
+}
+
+/* Visual indicator: line that grows when the card is revealed / hovered */
+.skill-line{
+    margin-top:24px;
+    height:3px;
+    background:var(--sage-50);
+    border-radius:3px;
+    overflow:hidden;
+}
+
+.skill-line span{
+    display:block;
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg, var(--sage-300), var(--sage-600));
+    border-radius:3px;
+    transition:width 1.4s var(--ease);
+    transition-delay:calc(var(--delay, 0s) + 0.3s);
+}
+
+.skill-card.visible .skill-line span{
+    width:35%;
+}
+
+.skill-card:hover .skill-line span{
+    width:100%;
+    transition-delay:0s;
+}
+
+/* =========================================================
+   10. CERTIFICATES
+   ========================================================= */
+.cert-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+}
+
+.cert-card{
+    text-align:left;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:14px;
+    transition:transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+    width:100%;
+}
+
+.cert-card:hover{
+    transform:translateY(-8px) rotate(-0.6deg);
+    box-shadow:var(--shadow-lg);
+}
+
+.cert-card:nth-child(2):hover{
+    transform:translateY(-8px) rotate(0.6deg);
+}
+
+.cert-thumb{
+    position:relative;
+    aspect-ratio:4 / 3;
+    border-radius:var(--radius-sm);
+    overflow:hidden;
+    background:var(--sage-50);
+}
+
+.cert-thumb img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 0.8s var(--ease), filter 0.5s;
+}
+
+.cert-card:hover .cert-thumb img{
+    transform:scale(1.07);
+    filter:brightness(0.82);
+}
+
+/* "View" overlay that appears on hover */
+.cert-overlay{
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-items:center;
+    opacity:0;
+    transition:opacity 0.4s var(--ease);
+}
+
+.cert-overlay span{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 18px;
+    background:rgba(255, 255, 255, 0.95);
+    border-radius:999px;
+    font-size:14px;
+    font-weight:600;
+    color:var(--sage-700);
+    transform:translateY(12px);
+    transition:transform 0.5s var(--ease);
+}
+
+.cert-overlay svg{
+    width:16px;
+    height:16px;
+}
+
+.cert-card:hover .cert-overlay{
+    opacity:1;
+}
+
+.cert-card:hover .cert-overlay span{
+    transform:none;
+}
+
+.cert-info{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding:20px 8px 8px;
+}
+
+.cert-badge{
+    flex-shrink:0;
+    width:38px;
+    height:38px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:var(--sage-50);
+    color:var(--sage-600);
+}
+
+.cert-badge svg{
+    width:18px;
+    height:18px;
+}
+
+.cert-info h3{
+    font-size:16.5px;
+    font-weight:600;
+    line-height:1.45;
+}
+
+/* =========================================================
+   11. PROJECTS
+   ========================================================= */
+.project{
+    display:grid;
+    grid-template-columns:1.25fr 1fr;
+    gap:56px;
+    align-items:center;
+    padding:28px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-sm);
+    margin-bottom:40px;
+    transition:box-shadow 0.6s var(--ease);
+}
+
+.project:hover{
+    box-shadow:var(--shadow-lg);
+}
+
+/* Every second project: image on the right */
+.project.flip .carousel{ order:2; }
+
+.project-info{
+    padding:12px 16px 12px 0;
+}
+
+.project.flip .project-info{
+    padding:12px 0 12px 16px;
+}
+
+.project-index{
+    font-family:var(--font-display);
+    font-size:15px;
+    color:var(--sage-500);
+    margin-bottom:6px;
+}
+
+.project-info h3{
+    font-family:var(--font-display);
+    font-weight:500;
+    font-size:clamp(26px, 3vw, 34px);
+    line-height:1.2;
+    margin-bottom:16px;
+}
+
+.project-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:18px;
 }
 
 .project-description{
-    line-height:1.8;
+    color:var(--muted);
+    font-size:15.5px;
+}
+
+/* Long description is shortened until "Read more" is clicked */
+.project-description.clamp{
+    display:-webkit-box;
+    -webkit-line-clamp:5;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+}
+
+.read-more{
+    margin-top:8px;
+    font-size:14px;
+    font-weight:600;
+    color:var(--sage-600);
+    border-bottom:1px solid currentColor;
 }
 
 .project-details{
-    margin-top:20px;
-    line-height:1.8;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));
+    gap:20px;
+    margin-top:26px;
+    padding-top:22px;
+    border-top:1px solid var(--line);
 }
 
-/* Carousel */
+.project-details h4{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--sage-500);
+    margin-bottom:8px;
+}
 
+.project-details ul{
+    list-style:none;
+    font-size:14.5px;
+}
+
+.project-details li{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.project-details li::before{
+    content:"";
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:var(--sage-300);
+    flex-shrink:0;
+}
+
+/* ---------- Carousel ---------- */
 .carousel{
     position:relative;
-    max-width:900px;
-    margin:auto;
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:linear-gradient(160deg, var(--sage-50), var(--sage-100));
+    aspect-ratio:16 / 10;
+    user-select:none;
 }
 
-.project-image{
+.slides{
+    position:absolute;
+    inset:0;
+}
+
+/* All slides are stacked; only the active one is visible (crossfade) */
+.slide{
+    position:absolute;
+    inset:0;
     width:100%;
-    border-radius:15px;
-    display:block;
+    height:100%;
+    object-fit:contain;
+    opacity:0;
+    transform:scale(1.04);
+    transition:opacity 0.9s var(--ease), transform 1.4s var(--ease);
+    cursor:zoom-in;
 }
 
-.prev,
-.next{
+.slide.active{
+    opacity:1;
+    transform:scale(1);
+}
+
+.carousel-btn{
     position:absolute;
     top:50%;
-    transform:translateY(-50%);
-    background:white;
-    border:none;
-    font-size:24px;
-    padding:12px 18px;
-    cursor:pointer;
+    width:44px;
+    height:44px;
+    display:grid;
+    place-items:center;
     border-radius:50%;
-    box-shadow:0 2px 10px rgba(0,0,0,0.2);
+    background:rgba(255, 255, 255, 0.92);
+    color:var(--ink);
+    box-shadow:var(--shadow);
+    transform:translateY(-50%) scale(0.85);
+    opacity:0;
+    transition:opacity 0.4s var(--ease), transform 0.4s var(--ease), background 0.3s, color 0.3s;
     z-index:2;
 }
 
-.prev{
-    left:10px;
+.carousel-btn svg{
+    width:18px;
+    height:18px;
 }
 
-.next{
-    right:10px;
+.carousel-btn.prev{ left:14px; }
+.carousel-btn.next{ right:14px; }
+
+.carousel:hover .carousel-btn,
+.carousel:focus-within .carousel-btn{
+    opacity:1;
+    transform:translateY(-50%) scale(1);
 }
 
-.prev:hover,
-.next:hover{
-    background:#4CAF50;
+.carousel-btn:hover{
+    background:var(--sage-600);
     color:white;
 }
 
-/* Contact */
+/* Bottom bar: dots + counter + expand button */
+.carousel-bar{
+    position:absolute;
+    left:12px;
+    right:12px;
+    bottom:12px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:8px 10px 8px 14px;
+    background:rgba(255, 255, 255, 0.88);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    border-radius:999px;
+    z-index:2;
+}
 
-.contact-box{
+.dots{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+}
+
+.dot-btn{
+    width:8px;
+    height:8px;
+    border-radius:999px;
+    background:var(--sage-200);
+    transition:width 0.4s var(--ease), background 0.3s;
+}
+
+.dot-btn.active{
+    width:22px;
+    background:var(--sage-600);
+}
+
+.carousel-meta{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--muted);
+    font-variant-numeric:tabular-nums;
+}
+
+.expand-btn{
+    width:30px;
+    height:30px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:var(--sage-50);
+    color:var(--sage-700);
+    transition:background 0.3s, color 0.3s;
+}
+
+.expand-btn:hover{
+    background:var(--sage-600);
+    color:white;
+}
+
+.expand-btn svg{
+    width:14px;
+    height:14px;
+}
+
+/* Thin autoplay progress line */
+.carousel-progress{
+    position:absolute;
+    top:0;
+    left:0;
+    height:3px;
+    width:100%;
+    background:var(--sage-600);
+    transform-origin:left;
+    transform:scaleX(0);
+    z-index:2;
+}
+
+.carousel-progress.run{
+    animation:progress var(--duration, 4s) linear forwards;
+}
+
+@keyframes progress{
+    to{ transform:scaleX(1); }
+}
+
+/* =========================================================
+   12. CONTACT
+   ========================================================= */
+.contact-wrap{
+    position:relative;
+    padding:70px 48px;
+    border-radius:var(--radius-lg);
+    background:linear-gradient(135deg, var(--sage-600), var(--sage-700));
+    color:white;
     text-align:center;
+    overflow:hidden;
+}
+
+/* Decorative circles inside the contact banner */
+.contact-wrap::before,
+.contact-wrap::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    border:1px solid rgba(255, 255, 255, 0.15);
+    pointer-events:none;
+}
+
+.contact-wrap::before{
+    width:420px; height:420px;
+    top:-200px; right:-120px;
+}
+
+.contact-wrap::after{
+    width:300px; height:300px;
+    bottom:-170px; left:-80px;
+}
+
+.contact-wrap .eyebrow{
+    color:var(--sage-200);
+}
+
+.contact-wrap .section-title{
+    color:white;
+}
+
+.contact-wrap .section-title em{
+    color:var(--sage-200);
+}
+
+.contact-wrap .section-sub{
+    color:rgba(255, 255, 255, 0.78);
+}
+
+.contact-cards{
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 340px));
+    justify-content:center;
+    gap:20px;
+    margin-top:44px;
+}
+
+.contact-card{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:20px 22px;
+    text-align:left;
+    background:rgba(255, 255, 255, 0.1);
+    border:1px solid rgba(255, 255, 255, 0.18);
+    border-radius:var(--radius);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    transition:transform 0.5s var(--ease), background 0.4s;
+}
+
+.contact-card:hover{
+    transform:translateY(-5px);
+    background:rgba(255, 255, 255, 0.18);
+}
+
+.contact-icon{
+    flex-shrink:0;
+    width:48px;
+    height:48px;
+    display:grid;
+    place-items:center;
+    border-radius:14px;
     background:white;
-    padding:30px;
-    border-radius:15px;
-    box-shadow:0 4px 15px rgba(0,0,0,0.06);
+    color:var(--sage-700);
 }
 
-/* Footer */
+.contact-icon svg{
+    width:22px;
+    height:22px;
+}
 
+.contact-card .label{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--sage-200);
+}
+
+.contact-card .value{
+    font-weight:600;
+    overflow-wrap:anywhere;
+}
+
+.contact-card .value a:hover{
+    text-decoration:underline;
+}
+
+.copy-btn{
+    margin-left:auto;
+    flex-shrink:0;
+    padding:7px 12px;
+    font-size:12.5px;
+    font-weight:600;
+    border-radius:999px;
+    background:rgba(255, 255, 255, 0.16);
+    transition:background 0.3s;
+}
+
+.copy-btn:hover{
+    background:rgba(255, 255, 255, 0.3);
+}
+
+/* =========================================================
+   13. FOOTER
+   ========================================================= */
 footer{
-    background:#E8F5E9;
-    text-align:center;
-    padding:20px;
-    margin-top:50px;
+    padding:40px 0;
+    border-top:1px solid var(--line);
+    font-size:14px;
+    color:var(--muted);
 }
 
-/* Responsive Design */
+.footer-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+}
 
-@media(max-width:768px){
+.footer-links{
+    display:flex;
+    gap:22px;
+}
 
-    .hero{
+.footer-links a:hover{
+    color:var(--sage-700);
+}
+
+/* =========================================================
+   14. BACK-TO-TOP BUTTON (ring shows scroll progress)
+   ========================================================= */
+.to-top{
+    position:fixed;
+    right:26px;
+    bottom:26px;
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:var(--surface);
+    box-shadow:var(--shadow);
+    display:grid;
+    place-items:center;
+    z-index:900;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(20px) scale(0.8);
+    transition:opacity 0.4s var(--ease), transform 0.4s var(--ease), visibility 0.4s;
+}
+
+.to-top.show{
+    opacity:1;
+    visibility:visible;
+    transform:none;
+}
+
+.to-top:hover{
+    transform:translateY(-4px);
+}
+
+.to-top .ring{
+    position:absolute;
+    inset:0;
+    transform:rotate(-90deg);
+}
+
+.to-top .ring circle{
+    fill:none;
+    stroke-width:2.5;
+}
+
+.to-top .ring .track{ stroke:var(--sage-50); }
+
+.to-top .ring .bar{
+    stroke:var(--sage-600);
+    stroke-linecap:round;
+    stroke-dasharray:151;
+    stroke-dashoffset:151;
+}
+
+.to-top .arrow{
+    width:18px;
+    height:18px;
+    color:var(--sage-700);
+    transition:transform 0.4s var(--ease);
+}
+
+.to-top:hover .arrow{
+    transform:translateY(-3px);
+}
+
+/* =========================================================
+   15. LIGHTBOX (big image preview)
+   ========================================================= */
+.lightbox{
+    position:fixed;
+    inset:0;
+    z-index:2000;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    padding:60px 80px;
+    background:rgba(22, 32, 25, 0.86);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    opacity:0;
+    visibility:hidden;
+    transition:opacity 0.4s var(--ease), visibility 0.4s;
+}
+
+.lightbox.open{
+    opacity:1;
+    visibility:visible;
+}
+
+.lightbox img{
+    max-width:100%;
+    max-height:78vh;
+    border-radius:var(--radius-sm);
+    box-shadow:0 30px 80px rgba(0, 0, 0, 0.4);
+    transform:scale(0.94);
+    transition:transform 0.5s var(--ease), opacity 0.3s;
+}
+
+.lightbox.open img{
+    transform:scale(1);
+}
+
+.lightbox-caption{
+    color:rgba(255, 255, 255, 0.9);
+    font-size:15px;
+    text-align:center;
+}
+
+.lightbox-caption small{
+    display:block;
+    color:rgba(255, 255, 255, 0.55);
+    margin-top:2px;
+}
+
+.lb-btn{
+    position:absolute;
+    width:48px;
+    height:48px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:rgba(255, 255, 255, 0.12);
+    color:white;
+    transition:background 0.3s;
+}
+
+.lb-btn:hover{
+    background:rgba(255, 255, 255, 0.25);
+}
+
+.lb-btn svg{
+    width:20px;
+    height:20px;
+}
+
+.lb-close{ top:22px; right:22px; }
+.lb-prev{ left:22px; top:50%; transform:translateY(-50%); }
+.lb-next{ right:22px; top:50%; transform:translateY(-50%); }
+
+/* =========================================================
+   16. CUSTOM CURSOR (desktop only, subtle)
+   ========================================================= */
+.cursor-dot,
+.cursor-ring{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+    z-index:3000;
+    border-radius:50%;
+    opacity:0;
+    transition:opacity 0.3s;
+}
+
+.cursor-dot{
+    width:6px;
+    height:6px;
+    margin:-3px 0 0 -3px;
+    background:var(--sage-600);
+}
+
+.cursor-ring{
+    width:34px;
+    height:34px;
+    margin:-17px 0 0 -17px;
+    border:1.5px solid var(--sage-300);
+    transition:opacity 0.3s, width 0.35s var(--ease), height 0.35s var(--ease), margin 0.35s var(--ease), background 0.35s, border-color 0.35s;
+}
+
+body.cursor-ready .cursor-dot,
+body.cursor-ready .cursor-ring{
+    opacity:1;
+}
+
+/* Ring grows when hovering something clickable */
+body.cursor-hover .cursor-ring{
+    width:56px;
+    height:56px;
+    margin:-28px 0 0 -28px;
+    background:rgba(167, 196, 156, 0.18);
+    border-color:transparent;
+}
+
+/* =========================================================
+   17. TOAST (small "Copied!" message)
+   ========================================================= */
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:30px;
+    transform:translate(-50%, 20px);
+    padding:12px 20px;
+    background:var(--ink);
+    color:white;
+    font-size:14px;
+    font-weight:500;
+    border-radius:999px;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity 0.35s var(--ease), transform 0.35s var(--ease), visibility 0.35s;
+    z-index:2500;
+}
+
+.toast.show{
+    opacity:1;
+    visibility:visible;
+    transform:translate(-50%, 0);
+}
+
+/* =========================================================
+   18. RESPONSIVE DESIGN
+   ========================================================= */
+
+/* Tablet */
+@media (max-width:1024px){
+
+    .hero-inner{
+        grid-template-columns:1fr 0.8fr;
+        gap:40px;
+    }
+
+    .chip-1{ left:-6%; }
+    .chip-2{ right:-6%; }
+
+    .project,
+    .project.flip{
+        grid-template-columns:1fr;
+        gap:28px;
+    }
+
+    .project.flip .carousel{ order:0; }
+
+    .project-info,
+    .project.flip .project-info{
+        padding:0 8px 8px;
+    }
+
+    .skills-grid{
+        grid-template-columns:repeat(2, 1fr);
+    }
+
+    .skill-card,
+    .skill-card:nth-child(4){ grid-column:span 1; }
+    .skill-card:nth-child(5){ grid-column:span 2; }
+
+    .cert-grid{
+        grid-template-columns:repeat(2, 1fr);
+    }
+}
+
+/* Mobile navigation + layout */
+@media (max-width:860px){
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .nav-links{
+        position:fixed;
+        top:calc(var(--nav-h) + 8px);
+        left:5%;
+        right:5%;
         flex-direction:column;
+        gap:4px;
+        padding:12px;
+        background:rgba(255, 255, 255, 0.97);
+        border-radius:var(--radius);
+        box-shadow:var(--shadow-lg);
+        opacity:0;
+        visibility:hidden;
+        transform:translateY(-12px);
+        transition:opacity 0.35s var(--ease), transform 0.35s var(--ease), visibility 0.35s;
+    }
+
+    .nav-links.open{
+        opacity:1;
+        visibility:visible;
+        transform:none;
+    }
+
+    .nav-links a{
+        padding:12px 18px;
+        font-size:16px;
+    }
+
+    .hero-inner{
+        grid-template-columns:1fr;
         text-align:center;
     }
 
-    .hero-text h1{
-        font-size:40px;
+    .hero-text p{
+        margin-inline:auto;
     }
 
-    .hero-image img{
-        width:250px;
-        height:250px;
-    }
-
-    nav{
-        flex-direction:column;
-        gap:15px;
-    }
-
-    nav ul{
-        flex-wrap:wrap;
+    .hero-actions{
         justify-content:center;
-        gap:15px;
     }
 
-    section{
-        padding:60px 6%;
+    .hero-visual{
+        order:-1;
     }
 
+    .portrait{
+        width:min(280px, 70vw);
+    }
+
+    .chip-1{ left:-18%; }
+    .chip-2{ right:-20%; }
+    .chip-3{ display:none; }
+
+    .scroll-hint{
+        display:none;
+    }
+
+    .about-grid{
+        grid-template-columns:1fr;
+    }
+
+    .contact-cards{
+        grid-template-columns:1fr;
+    }
 }
 
-</style>
+/* Small phones */
+@media (max-width:600px){
 
+    section{
+        padding:84px 0;
+    }
+
+    .section-head{
+        margin-bottom:40px;
+    }
+
+    .about-card{
+        padding:32px 26px;
+    }
+
+    .skills-grid,
+    .cert-grid{
+        grid-template-columns:1fr;
+    }
+
+    .skill-card,
+    .skill-card:nth-child(4),
+    .skill-card:nth-child(5){ grid-column:span 1; }
+
+    .project{
+        padding:14px;
+    }
+
+    .carousel-btn{
+        opacity:1;
+        transform:translateY(-50%) scale(0.85);
+        width:38px;
+        height:38px;
+    }
+
+    .contact-wrap{
+        padding:56px 20px;
+    }
+
+    /* Put the Copy button on its own line so the email stays readable */
+    .contact-card{
+        flex-wrap:wrap;
+    }
+
+    .contact-card .value{
+        font-size:15px;
+    }
+
+    .copy-btn{
+        margin-left:64px;
+    }
+
+    .float-chip{
+        font-size:12px;
+        padding:8px 12px;
+    }
+
+    .chip-1{ left:-10%; top:8%; }
+    .chip-2{ right:-10%; }
+
+    .lightbox{
+        padding:70px 16px;
+    }
+
+    .lb-prev,
+    .lb-next{
+        top:auto;
+        bottom:20px;
+        transform:none;
+    }
+
+    .to-top{
+        right:16px;
+        bottom:16px;
+    }
+
+    .footer-inner{
+        flex-direction:column;
+        text-align:center;
+    }
+}
+
+/* Respect visitors who prefer less motion */
+@media (prefers-reduced-motion:reduce){
+    *,
+    *::before,
+    *::after{
+        animation-duration:0.01ms !important;
+        animation-iteration-count:1 !important;
+        transition-duration:0.01ms !important;
+    }
+
+    html{
+        scroll-behavior:auto;
+    }
+
+    .reveal,
+    .hero-text h1 .word{
+        opacity:1;
+        transform:none;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<!-- Navigation -->
+<!-- Thin bar at the top that fills as you scroll -->
+<div class="scroll-progress" id="scrollProgress"></div>
 
-<nav>
+<!-- Custom cursor (only shown on devices with a mouse) -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
 
-    <div class="logo">
-        <img src="logo.png" alt="Logo">
-        <span>Shania Molo</span>
+<!-- =====================================================
+     NAVIGATION
+     ===================================================== -->
+<nav id="navbar">
+    <div class="container nav-inner">
+
+        <a href="#home" class="logo">
+            <img src="logo.png" alt="Shania Molo logo">
+            <span>Shania Molo</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#certificates">Certificates</a></li>
+            <li><a href="#project">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
+
     </div>
-
-    <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#certificates">Certificates</a></li>
-        <li><a href="#project">Project</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
-
 </nav>
 
-<!-- Hero Section -->
+<main>
 
-<div class="hero">
+<!-- =====================================================
+     HERO
+     ===================================================== -->
+<header class="hero" id="home">
 
-    <div class="hero-text">
+    <div class="blob blob-1" data-depth="20"></div>
+    <div class="blob blob-2" data-depth="35"></div>
+    <div class="blob blob-3" data-depth="12"></div>
 
-        <h1>Hello, I'm Shania!</h1>
+    <div class="container hero-inner">
 
-        <h2>BS Information Systems Student</h2>
+        <div class="hero-text">
 
-        <p>
-            Hi! I'm a BSIS student who is passionate about technology, creativity, and continuous learning. 
-            I enjoy exploring new skills, especially in designing visually appealing system interfaces, 
-            creating engaging animations, and bringing ideas to life through creative and interactive digital experiences. 
-            I also love working on projects that enhance my knowledge in programming, databases, and information systems.
-        </p>
+            <div class="status-pill reveal">
+                <span class="dot"></span>
+                BSIS Student &amp; Creative Learner
+            </div>
 
-        <a href="#project" class="btn">View Project</a>
+            <h1>
+                <span class="word" style="animation-delay:0.15s">Hello,</span>
+                <span class="word" style="animation-delay:0.3s">I'm</span>
+                <span class="word name" style="animation-delay:0.45s">Shania!
+                    <svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M2 10 C 50 2, 120 2, 198 8"/>
+                    </svg>
+                </span>
+            </h1>
 
-    </div>
+            <h2 class="reveal" style="--delay:0.6s">BS Information Systems Student</h2>
 
-    <div class="hero-image">
-        <img src="profile.png" alt="Profile Picture">
-    </div>
-
-</div>
-
-<!-- About Section -->
-
-<section id="about">
-
-    <h2 class="section-title">About Me</h2>
-
-    <div class="card">
-
-        <p>
-            Hello! I'm Shai, a lifelong learner with a passion for discovering new things and embracing new experiences.
-            I enjoy recreational activities that keep me active, engaged, and motivated. My curiosity and enthusiasm for
-            learning inspire me to continuously develop my skills, explore different interests, and take on new challenges.
-            I believe that growth comes from stepping beyond what is familiar and being open to opportunities that help shape who I am.
-        </p>
-
-    </div>
-
-</section>
-
-<!-- Skills Section -->
-
-<section id="skills">
-
-    <h2 class="section-title">Skills</h2>
-
-    <div class="grid">
-
-        <div class="card">
-            <h3>Java Programming</h3>
-            <p>Developing desktop applications and system projects.</p>
-        </div>
-
-        <div class="card">
-            <h3>MySQL</h3>
-            <p>Database creation and management.</p>
-        </div>
-
-        <div class="card">
-            <h3>CSS NC II</h3>
-            <p>Computer servicing and troubleshooting.</p>
-        </div>
-
-        <div class="card">
-            <h3>System Design</h3>
-            <p>Use Case, Activity Diagrams, and System Analysis.</p>
-        </div>
-
-        <div class="card">
-            <h3>UI/UX Design</h3>
-            <p>Creating user-friendly interfaces.</p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- Certificates Section -->
-
-<section id="certificates">
-
-    <h2 class="section-title">Certificates</h2>
-
-    <div class="grid">
-
-        <div class="card">
-            <img src="nc2.jpg" alt="CSS NC II">
-            <h3>CSS NC II Certificate</h3>
-        </div>
-
-        <div class="card">
-            <img src="bytefest.jpg" alt="ByteFest">
-            <h3>ByteFest Certificate-Bench Yelling Champion</h3>
-        </div>
-
-        <div class="card">
-            <img src="filmfest.jpg" alt="Film Fest">
-            <h3>Film Fest Certificate</h3>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- Featured Projects Section -->
-
-<section id="project">
-
-    <h2 class="section-title">Featured Projects</h2>
-
-    <!-- PROJECT 1: GATCHALIAN APARTMENT -->
-
-    <div class="card featured-project">
-
-        <div class="carousel">
-
-            <button class="prev" onclick="changeSlide('apartment', -1)">❮</button>
-
-            <img id="apartmentSlide"
-                 src="ss1.jpg"
-                 class="project-image"
-                 alt="Gatchalian Apartment Management System">
-
-            <button class="next" onclick="changeSlide('apartment', 1)">❯</button>
-
-        </div>
-
-        <br>
-
-        <h3>Gatchalian Apartment Management System</h3>
-
-        <p class="project-description">
-            Computer Programming 2 System Project designed to manage tenants,
-            rooms, reservations, and payments.
-        </p>
-
-        <div class="project-details">
-
-            <p>
-                <b>Proponents:</b><br>
-                Judiel Michaella Protasio<br>
-                Alexis Ompod Jr.<br>
-                Shania Molo
+            <!-- Phrases come from the bio below; edit them in the script at the bottom -->
+            <p class="typing reveal" style="--delay:0.7s" aria-live="polite">
+                I enjoy <span class="typed" id="typed"></span><span class="caret"></span>
             </p>
 
+            <p class="reveal" style="--delay:0.8s">
+                Hi! I'm a BSIS student who is passionate about technology, creativity, and continuous learning.
+                I enjoy exploring new skills, especially in designing visually appealing system interfaces,
+                creating engaging animations, and bringing ideas to life through creative and interactive digital experiences.
+                I also love working on projects that enhance my knowledge in programming, databases, and information systems.
+            </p>
+
+            <div class="hero-actions reveal" style="--delay:0.95s">
+                <a href="#project" class="btn btn-primary">
+                    View Projects
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+            </div>
+
+        </div>
+
+        <div class="hero-visual reveal zoom" style="--delay:0.4s">
+            <div class="portrait" id="portrait">
+
+                <div class="portrait-frame">
+                    <img src="profile.png" alt="Portrait of Shania Molo">
+                </div>
+
+                <div class="float-chip chip-1">
+                    <span class="chip-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg>
+                    </span>
+                    UI/UX Design
+                </div>
+
+                <div class="float-chip chip-2">
+                    <span class="chip-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </span>
+                    Java
+                </div>
+
+                <div class="float-chip chip-3">
+                    <span class="chip-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                    </span>
+                    MySQL
+                </div>
+
+            </div>
         </div>
 
     </div>
 
-    <!-- PROJECT 2: RUN MIL -->
+    <a href="#about" class="scroll-hint" aria-label="Scroll to About section">
+        <span class="mouse"></span>
+        Scroll
+    </a>
 
-    <div class="card featured-project">
+</header>
 
-        <div class="carousel">
+<!-- =====================================================
+     ABOUT
+     ===================================================== -->
+<section id="about">
+    <div class="container">
 
-            <button class="prev" onclick="changeSlide('runmil', -1)">❮</button>
+        <div class="section-head reveal">
+            <span class="eyebrow">About Me</span>
+            <h2 class="section-title">A lifelong learner who loves <em>new experiences</em></h2>
+        </div>
 
-            <img id="runmilSlide"
-                 src="runmil1.jpg"
-                 class="project-image"
-                 alt="RUN MIL Project">
+        <div class="about-grid">
 
-            <button class="next" onclick="changeSlide('runmil', 1)">❯</button>
+            <div class="about-card reveal from-left">
+                <h3>Hello! I'm Shai.</h3>
+                <p>
+                    Hello! I'm Shai, a lifelong learner with a passion for discovering new things and embracing new experiences.
+                    I enjoy recreational activities that keep me active, engaged, and motivated. My curiosity and enthusiasm for
+                    learning inspire me to continuously develop my skills, explore different interests, and take on new challenges.
+                    I believe that growth comes from stepping beyond what is familiar and being open to opportunities that help shape who I am.
+                </p>
+            </div>
+
+            <!-- Quick facts: numbers count up automatically when visible -->
+            <div class="facts">
+
+                <div class="fact reveal" style="--delay:0.1s">
+                    <div class="num" data-count="3">0</div>
+                    <div class="label">Featured projects</div>
+                </div>
+
+                <div class="fact reveal" style="--delay:0.2s">
+                    <div class="num" data-count="3">0</div>
+                    <div class="label">Certificates earned</div>
+                </div>
+
+                <div class="fact wide reveal" style="--delay:0.3s">
+                    <div class="label" style="margin-top:0">Currently exploring</div>
+                    <div class="chips">
+                        <span class="tag">Interface Design</span>
+                        <span class="tag">Animation</span>
+                        <span class="tag">Programming</span>
+                        <span class="tag">Databases</span>
+                        <span class="tag">Information Systems</span>
+                    </div>
+                </div>
+
+            </div>
 
         </div>
 
-        <br>
-
-        <h3>RUN MIL</h3>
-
-<p class="project-description">
-    RUN MIL is an exciting and action-packed 2D survival game where players race, 
-    dodge obstacles, defeat enemies, collect coins, and test their skills in a challenging 
-    adventure! Featuring engaging gameplay, multiple game modes including 1V1 Battle, 
-    character movement, enemy encounters, power-ups, collectible rewards, and challenging obstacles, 
-    RUN MIL combines fun and strategy in every run. Powered by the AABB (Axis-Aligned Bounding Box) 
-    Collision Detection Algorithm, the game accurately detects collisions between players, enemies, 
-    obstacles, and collectibles, ensuring responsive and interactive gameplay. Whether you're surviving 
-    the challenges or competing against another player, RUN MIL is more than just a game—it's a 
-    race for survival, skill, and victory!
-</p>
-
-<div class="project-details">
-
-    <p>
-        <b>Proponents:</b><br>
-        Judiel Michaella Protasio<br>
-        Marvy Rose Dominno<br>
-        Charmine Javillano<br>
-        Mil Reant Albao<br>
-        Shania Molo
-    </p>
-
-</div>
-
     </div>
-
-    <!-- PROJECT 3: CISCO INFRASTRUCTURE DESIGN -->
-
-    <div class="card featured-project">
-
-        <div class="carousel">
-
-            <button class="prev" onclick="changeSlide('cisco', -1)">❮</button>
-
-            <img id="ciscoSlide"
-                 src="cisco1.jpg"
-                 class="project-image"
-                 alt="Cisco Infrastructure Design">
-
-            <button class="next" onclick="changeSlide('cisco', 1)">❯</button>
-
-        </div>
-
-        <br>
-
-        
-<h3>Cisco Infrastructure Design</h3>
-
-<p class="project-description">
-    Sea Breeze Network Design is a network infrastructure
-    proposed project developed using Cisco Packet Tracer with hypothetical existing network for a beach
-    resort in Panabo City. It focuses on designing and simulating a structured
-    network environment, establishing device connectivity,
-    and configuring network components to support reliable
-    communication across different areas of the resort.
-</p>
-
-<div class="project-details">
-
-    <p>
-        <b>Tools Used:</b><br>
-        Cisco Packet Tracer<br>
-        Network Design and Simulation
-    </p>
-
-    <br>
-
-    <p>
-        <b>Proponent:</b><br>
-        Shania Molo
-    </p>
-
-</div>
-
-    </div>
-
 </section>
 
-<!-- Contact Section -->
+<!-- =====================================================
+     SKILLS
+     ===================================================== -->
+<section id="skills">
+    <div class="container">
 
+        <div class="section-head reveal">
+            <span class="eyebrow">Skills &amp; Expertise</span>
+            <h2 class="section-title">What I <em>work with</em></h2>
+            <p class="section-sub">A mix of technical foundations and creative design skills built through coursework and projects.</p>
+        </div>
+
+        <div class="skills-grid">
+
+            <article class="skill-card reveal" style="--delay:0s">
+                <div class="skill-top">
+                    <div class="skill-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </div>
+                    <span class="skill-num">01</span>
+                </div>
+                <span class="category">Programming</span>
+                <h3>Java Programming</h3>
+                <p>Developing desktop applications and system projects.</p>
+                <div class="skill-line"><span></span></div>
+            </article>
+
+            <article class="skill-card reveal" style="--delay:0.1s">
+                <div class="skill-top">
+                    <div class="skill-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                    </div>
+                    <span class="skill-num">02</span>
+                </div>
+                <span class="category">Database</span>
+                <h3>MySQL</h3>
+                <p>Database creation and management.</p>
+                <div class="skill-line"><span></span></div>
+            </article>
+
+            <article class="skill-card reveal" style="--delay:0.2s">
+                <div class="skill-top">
+                    <div class="skill-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M9 10l2 2 4-4"/></svg>
+                    </div>
+                    <span class="skill-num">03</span>
+                </div>
+                <span class="category">Hardware &amp; Support</span>
+                <h3>CSS NC II</h3>
+                <p>Computer servicing and troubleshooting.</p>
+                <div class="skill-line"><span></span></div>
+            </article>
+
+            <article class="skill-card reveal" style="--delay:0.1s">
+                <div class="skill-top">
+                    <div class="skill-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a2 2 0 0 1 2 2V14"/><circle cx="6.5" cy="17.5" r="3.5"/></svg>
+                    </div>
+                    <span class="skill-num">04</span>
+                </div>
+                <span class="category">Analysis</span>
+                <h3>System Design</h3>
+                <p>Use Case, Activity Diagrams, and System Analysis.</p>
+                <div class="skill-line"><span></span></div>
+            </article>
+
+            <article class="skill-card reveal" style="--delay:0.2s">
+                <div class="skill-top">
+                    <div class="skill-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg>
+                    </div>
+                    <span class="skill-num">05</span>
+                </div>
+                <span class="category">Design</span>
+                <h3>UI/UX Design</h3>
+                <p>Creating user-friendly interfaces.</p>
+                <div class="skill-line"><span></span></div>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- =====================================================
+     CERTIFICATES
+     Click a card to open a large preview.
+     ===================================================== -->
+<section id="certificates">
+    <div class="container">
+
+        <div class="section-head reveal">
+            <span class="eyebrow">Certificates &amp; Achievements</span>
+            <h2 class="section-title">Milestones along <em>the way</em></h2>
+            <p class="section-sub">Click any certificate to view it in full.</p>
+        </div>
+
+        <div class="cert-grid">
+
+            <button class="cert-card reveal" style="--delay:0s" data-cert="0">
+                <div class="cert-thumb">
+                    <img src="nc2.jpg" alt="CSS NC II" loading="lazy">
+                    <div class="cert-overlay"><span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
+                        View certificate
+                    </span></div>
+                </div>
+                <div class="cert-info">
+                    <span class="cert-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/></svg>
+                    </span>
+                    <h3>CSS NC II Certificate</h3>
+                </div>
+            </button>
+
+            <button class="cert-card reveal" style="--delay:0.12s" data-cert="1">
+                <div class="cert-thumb">
+                    <img src="bytefest.jpg" alt="ByteFest" loading="lazy">
+                    <div class="cert-overlay"><span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
+                        View certificate
+                    </span></div>
+                </div>
+                <div class="cert-info">
+                    <span class="cert-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+                    </span>
+                    <h3>ByteFest Certificate-Bench Yelling Champion</h3>
+                </div>
+            </button>
+
+            <button class="cert-card reveal" style="--delay:0.24s" data-cert="2">
+                <div class="cert-thumb">
+                    <img src="filmfest.jpg" alt="Film Fest" loading="lazy">
+                    <div class="cert-overlay"><span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
+                        View certificate
+                    </span></div>
+                </div>
+                <div class="cert-info">
+                    <span class="cert-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>
+                    </span>
+                    <h3>Film Fest Certificate</h3>
+                </div>
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- =====================================================
+     FEATURED PROJECTS
+     Images for each carousel are listed in the script
+     at the bottom (projectSlides).
+     ===================================================== -->
+<section id="project">
+    <div class="container">
+
+        <div class="section-head reveal">
+            <span class="eyebrow">Featured Projects</span>
+            <h2 class="section-title">Things I've <em>helped build</em></h2>
+            <p class="section-sub">Hover a preview to browse, or click an image to view it larger.</p>
+        </div>
+
+        <!-- PROJECT 1: GATCHALIAN APARTMENT -->
+        <article class="project reveal">
+
+            <div class="carousel" data-project="apartment" aria-label="Gatchalian Apartment Management System screenshots"></div>
+
+            <div class="project-info">
+                <div class="project-index">01 — System Project</div>
+                <h3>Gatchalian Apartment Management System</h3>
+
+                <div class="project-tags">
+                    <span class="tag">Tenants</span>
+                    <span class="tag">Rooms</span>
+                    <span class="tag">Reservations</span>
+                    <span class="tag">Payments</span>
+                </div>
+
+                <p class="project-description">
+                    Computer Programming 2 System Project designed to manage tenants,
+                    rooms, reservations, and payments.
+                </p>
+
+                <div class="project-details">
+                    <div>
+                        <h4>Proponents</h4>
+                        <ul>
+                            <li>Judiel Michaella Protasio</li>
+                            <li>Alexis Ompod Jr.</li>
+                            <li>Shania Molo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </article>
+
+        <!-- PROJECT 2: RUN MIL -->
+        <article class="project flip reveal">
+
+            <div class="carousel" data-project="runmil" aria-label="RUN MIL screenshots"></div>
+
+            <div class="project-info">
+                <div class="project-index">02 — 2D Game</div>
+                <h3>RUN MIL</h3>
+
+                <div class="project-tags">
+                    <span class="tag">2D Survival Game</span>
+                    <span class="tag">1V1 Battle</span>
+                    <span class="tag">AABB Collision Detection</span>
+                </div>
+
+                <p class="project-description clamp" id="runmilDesc">
+                    RUN MIL is an exciting and action-packed 2D survival game where players race,
+                    dodge obstacles, defeat enemies, collect coins, and test their skills in a challenging
+                    adventure! Featuring engaging gameplay, multiple game modes including 1V1 Battle,
+                    character movement, enemy encounters, power-ups, collectible rewards, and challenging obstacles,
+                    RUN MIL combines fun and strategy in every run. Powered by the AABB (Axis-Aligned Bounding Box)
+                    Collision Detection Algorithm, the game accurately detects collisions between players, enemies,
+                    obstacles, and collectibles, ensuring responsive and interactive gameplay. Whether you're surviving
+                    the challenges or competing against another player, RUN MIL is more than just a game—it's a
+                    race for survival, skill, and victory!
+                </p>
+                <button class="read-more" data-target="runmilDesc" aria-expanded="false">Read more</button>
+
+                <div class="project-details">
+                    <div>
+                        <h4>Proponents</h4>
+                        <ul>
+                            <li>Judiel Michaella Protasio</li>
+                            <li>Marvy Rose Dominno</li>
+                            <li>Charmine Javillano</li>
+                            <li>Mil Reant Albao</li>
+                            <li>Shania Molo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </article>
+
+        <!-- PROJECT 3: CISCO INFRASTRUCTURE DESIGN -->
+        <article class="project reveal">
+
+            <div class="carousel" data-project="cisco" aria-label="Cisco Infrastructure Design screenshots"></div>
+
+            <div class="project-info">
+                <div class="project-index">03 — Network Infrastructure</div>
+                <h3>Cisco Infrastructure Design</h3>
+
+                <div class="project-tags">
+                    <span class="tag">Sea Breeze Network Design</span>
+                    <span class="tag">Panabo City</span>
+                </div>
+
+                <p class="project-description">
+                    Sea Breeze Network Design is a network infrastructure
+                    proposed project developed using Cisco Packet Tracer with hypothetical existing network for a beach
+                    resort in Panabo City. It focuses on designing and simulating a structured
+                    network environment, establishing device connectivity,
+                    and configuring network components to support reliable
+                    communication across different areas of the resort.
+                </p>
+
+                <div class="project-details">
+                    <div>
+                        <h4>Tools Used</h4>
+                        <ul>
+                            <li>Cisco Packet Tracer</li>
+                            <li>Network Design and Simulation</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Proponent</h4>
+                        <ul>
+                            <li>Shania Molo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </article>
+
+    </div>
+</section>
+
+<!-- =====================================================
+     CONTACT
+     ===================================================== -->
 <section id="contact">
+    <div class="container">
 
-    <h2 class="section-title">Contact</h2>
+        <div class="contact-wrap reveal zoom">
 
-    <div class="contact-box">
+            <span class="eyebrow">Contact</span>
+            <h2 class="section-title">Let's <em>connect</em></h2>
+            <p class="section-sub">Feel free to reach out for projects, collaborations, or just to say hello.</p>
 
-        <p><b>Facebook:</b> Shania Molo</p>
+            <div class="contact-cards">
 
-        <br>
+                <div class="contact-card">
+                    <span class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </span>
+                    <div>
+                        <div class="label">Facebook</div>
+                        <div class="value">Shania Molo</div>
+                    </div>
+                </div>
 
-        <p><b>College Email:</b> molo.shania@dnsc.edu.ph</p>
+                <div class="contact-card">
+                    <span class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+                    </span>
+                    <div>
+                        <div class="label">College Email</div>
+                        <div class="value"><a href="mailto:molo.shania@dnsc.edu.ph">molo.shania@dnsc.edu.ph</a></div>
+                    </div>
+                    <button class="copy-btn" data-copy="molo.shania@dnsc.edu.ph">Copy</button>
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
-
 </section>
 
-<!-- Footer -->
+</main>
 
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
 <footer>
-    © 2026 Shania Molo | Portfolio
+    <div class="container footer-inner">
+        <span>© 2026 Shania Molo | Portfolio</span>
+        <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#project">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
 </footer>
 
-<!-- Image Carousel Script -->
+<!-- Back-to-top button -->
+<button class="to-top" id="toTop" aria-label="Back to top">
+    <svg class="ring" viewBox="0 0 52 52" aria-hidden="true">
+        <circle class="track" cx="26" cy="26" r="24"/>
+        <circle class="bar" cx="26" cy="26" r="24"/>
+    </svg>
+    <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<!-- Lightbox (large image preview) -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close preview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <img id="lbImage" src="" alt="">
+    <div class="lightbox-caption" id="lbCaption"></div>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+</div>
+
+<!-- Small notification -->
+<div class="toast" id="toast" role="status"></div>
 
 <script>
+/* =========================================================
+   SETTINGS — edit your images and text here
+   ========================================================= */
 
-// Images for each featured project
-
+// Images for each featured project (same files as before)
 const projectSlides = {
 
     // Gatchalian Apartment: 7 images
-
     apartment: [
         "ss1.jpg",
         "ss2.jpg",
@@ -601,7 +2460,6 @@ const projectSlides = {
     ],
 
     // RUN MIL: 10 images
-
     runmil: [
         "runmil1.png",
         "runmil2.png",
@@ -616,7 +2474,6 @@ const projectSlides = {
     ],
 
     // Cisco Infrastructure Design: 5 images
-
     cisco: [
         "cisco1.png",
         "cisco2.png",
@@ -624,48 +2481,540 @@ const projectSlides = {
         "cisco4.png",
         "cisco5.png"
     ]
-
 };
 
-// Track each project's current image separately
-
-const currentSlides = {
-    apartment: 0,
-    runmil: 0,
-    cisco: 0
+// Project names shown in the image preview caption
+const projectNames = {
+    apartment: "Gatchalian Apartment Management System",
+    runmil: "RUN MIL",
+    cisco: "Cisco Infrastructure Design"
 };
 
-// Change project images
+// Certificates shown in the image preview
+const certificates = [
+    { src: "nc2.jpg",      caption: "CSS NC II Certificate" },
+    { src: "bytefest.jpg", caption: "ByteFest Certificate-Bench Yelling Champion" },
+    { src: "filmfest.jpg", caption: "Film Fest Certificate" }
+];
 
-function changeSlide(project, direction){
+// Phrases for the typing effect in the hero (taken from the bio)
+const typingPhrases = [
+    "designing visually appealing system interfaces.",
+    "creating engaging animations.",
+    "building interactive digital experiences.",
+    "learning programming and databases."
+];
 
-    const slides = projectSlides[project];
+// How long each carousel image stays (milliseconds)
+const SLIDE_DURATION = 4000;
 
-    currentSlides[project] += direction;
 
-    if(currentSlides[project] >= slides.length){
-        currentSlides[project] = 0;
-    }
+/* =========================================================
+   HELPERS
+   ========================================================= */
 
-    if(currentSlides[project] < 0){
-        currentSlides[project] = slides.length - 1;
-    }
+// True if the visitor asked their device for less motion
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    document.getElementById(project + "Slide").src =
-        slides[currentSlides[project]];
-
+// Loads an image; if the file is missing, tries the other
+// extension once (.png <-> .jpg). This protects against
+// small file-name mismatches.
+function setImageSource(img, src){
+    img.dataset.triedFallback = "";
+    img.onerror = function(){
+        if(img.dataset.triedFallback) return;
+        img.dataset.triedFallback = "yes";
+        if(/\.png$/i.test(src)){
+            img.src = src.replace(/\.png$/i, ".jpg");
+        }else if(/\.jpe?g$/i.test(src)){
+            img.src = src.replace(/\.jpe?g$/i, ".png");
+        }
+    };
+    img.src = src;
 }
 
-// Automatically rotate each project's images every 3 seconds
+// Shows a short message at the bottom of the screen
+function showToast(message){
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => toast.classList.remove("show"), 2000);
+}
 
-setInterval(() => {
+const ICON_PREV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+const ICON_NEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+const ICON_EXPAND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
 
-    changeSlide("apartment", 1);
-    changeSlide("runmil", 1);
-    changeSlide("cisco", 1);
 
-}, 3000);
+/* =========================================================
+   1. NAVIGATION: scrolled style, mobile menu, active link
+   ========================================================= */
+const navbar = document.getElementById("navbar");
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
 
+menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.classList.toggle("open", isOpen);
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+});
+
+// Close the mobile menu after choosing a link
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+    });
+});
+
+// Highlight the nav link of the section currently on screen
+const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            const id = entry.target.id;
+            navLinks.querySelectorAll("a").forEach(a => {
+                a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+            });
+        }
+    });
+}, { rootMargin: "-45% 0px -50% 0px" });
+
+document.querySelectorAll("main section, #home").forEach(sec => sectionObserver.observe(sec));
+
+
+/* =========================================================
+   2. SCROLL EFFECTS: progress bar, nav style, back-to-top
+   ========================================================= */
+const scrollProgress = document.getElementById("scrollProgress");
+const toTop = document.getElementById("toTop");
+const toTopBar = toTop.querySelector(".bar");
+const RING_LENGTH = 151; // circumference of the ring (2 × π × 24)
+
+function onScroll(){
+    const scrollTop = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? scrollTop / maxScroll : 0;
+
+    scrollProgress.style.transform = `scaleX(${progress})`;
+    toTopBar.style.strokeDashoffset = RING_LENGTH * (1 - progress);
+
+    navbar.classList.toggle("scrolled", scrollTop > 30);
+    toTop.classList.toggle("show", scrollTop > 600);
+}
+
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+toTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+});
+
+
+/* =========================================================
+   3. REVEAL ON SCROLL
+   ========================================================= */
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target); // animate only once
+        }
+    });
+}, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+
+document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+
+/* =========================================================
+   4. HERO: typing effect
+   ========================================================= */
+const typedEl = document.getElementById("typed");
+
+if(reduceMotion){
+    typedEl.textContent = typingPhrases[0];
+}else{
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function typeLoop(){
+        const phrase = typingPhrases[phraseIndex];
+
+        if(!deleting){
+            charIndex++;
+            typedEl.textContent = phrase.slice(0, charIndex);
+            if(charIndex === phrase.length){
+                deleting = true;
+                return setTimeout(typeLoop, 1800); // pause on full phrase
+            }
+            setTimeout(typeLoop, 55);
+        }else{
+            charIndex--;
+            typedEl.textContent = phrase.slice(0, charIndex);
+            if(charIndex === 0){
+                deleting = false;
+                phraseIndex = (phraseIndex + 1) % typingPhrases.length;
+                return setTimeout(typeLoop, 400);
+            }
+            setTimeout(typeLoop, 28);
+        }
+    }
+
+    setTimeout(typeLoop, 1300);
+}
+
+
+/* =========================================================
+   5. HERO: gentle parallax on blobs + portrait (mouse only)
+   ========================================================= */
+const hasMouse = window.matchMedia("(pointer: fine)").matches;
+
+if(hasMouse && !reduceMotion){
+    const hero = document.getElementById("home");
+    const blobs = hero.querySelectorAll(".blob");
+    const portrait = document.getElementById("portrait");
+
+    hero.addEventListener("mousemove", e => {
+        const x = e.clientX / window.innerWidth - 0.5;
+        const y = e.clientY / window.innerHeight - 0.5;
+
+        blobs.forEach(blob => {
+            const depth = Number(blob.dataset.depth);
+            blob.style.translate = `${x * depth}px ${y * depth}px`;
+        });
+
+        portrait.style.transform = `rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+    });
+
+    hero.addEventListener("mouseleave", () => {
+        portrait.style.transform = "";
+    });
+
+    portrait.style.transition = "transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)";
+    portrait.parentElement.style.perspective = "1000px";
+}
+
+
+/* =========================================================
+   6. ABOUT: count-up numbers
+   ========================================================= */
+const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(!entry.isIntersecting) return;
+
+        const el = entry.target;
+        const target = Number(el.dataset.count);
+        const duration = reduceMotion ? 0 : 1200;
+        const start = performance.now();
+
+        function tick(now){
+            const t = duration ? Math.min((now - start) / duration, 1) : 1;
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = Math.round(target * eased);
+            if(t < 1) requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+        counterObserver.unobserve(el);
+    });
+}, { threshold: 0.6 });
+
+document.querySelectorAll("[data-count]").forEach(el => counterObserver.observe(el));
+
+
+/* =========================================================
+   7. SKILL CARDS: spotlight + slight 3D tilt (mouse only)
+   ========================================================= */
+if(hasMouse && !reduceMotion){
+    document.querySelectorAll(".skill-card").forEach(card => {
+
+        card.addEventListener("mousemove", e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            card.style.setProperty("--mx", x + "px");
+            card.style.setProperty("--my", y + "px");
+
+            const rotateY = (x / rect.width - 0.5) * 8;
+            const rotateX = (y / rect.height - 0.5) * -8;
+            card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+            card.style.transform = "";
+        });
+    });
+}
+
+
+/* =========================================================
+   8. LIGHTBOX (used by certificates and projects)
+   ========================================================= */
+const lightbox = document.getElementById("lightbox");
+const lbImage = document.getElementById("lbImage");
+const lbCaption = document.getElementById("lbCaption");
+
+let lbItems = [];   // list of { src, caption }
+let lbIndex = 0;
+let lastFocused = null;
+
+function openLightbox(items, index){
+    lbItems = items;
+    lbIndex = index;
+    lastFocused = document.activeElement;
+    updateLightbox();
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("lbClose").focus();
+}
+
+function closeLightbox(){
+    lightbox.classList.remove("open");
+    document.body.style.overflow = "";
+    if(lastFocused) lastFocused.focus();
+}
+
+function updateLightbox(){
+    const item = lbItems[lbIndex];
+    setImageSource(lbImage, item.src);
+    lbImage.alt = item.caption;
+    lbCaption.innerHTML = `${item.caption}<small>${lbIndex + 1} / ${lbItems.length}</small>`;
+
+    const multiple = lbItems.length > 1;
+    document.getElementById("lbPrev").style.display = multiple ? "" : "none";
+    document.getElementById("lbNext").style.display = multiple ? "" : "none";
+}
+
+function stepLightbox(direction){
+    lbIndex = (lbIndex + direction + lbItems.length) % lbItems.length;
+    updateLightbox();
+}
+
+document.getElementById("lbClose").addEventListener("click", closeLightbox);
+document.getElementById("lbPrev").addEventListener("click", () => stepLightbox(-1));
+document.getElementById("lbNext").addEventListener("click", () => stepLightbox(1));
+
+// Click on the dark background closes the preview
+lightbox.addEventListener("click", e => {
+    if(e.target === lightbox) closeLightbox();
+});
+
+// Keyboard: Esc closes, arrows move between images
+document.addEventListener("keydown", e => {
+    if(!lightbox.classList.contains("open")) return;
+    if(e.key === "Escape") closeLightbox();
+    if(e.key === "ArrowLeft") stepLightbox(-1);
+    if(e.key === "ArrowRight") stepLightbox(1);
+});
+
+// Certificates open the lightbox
+document.querySelectorAll(".cert-card").forEach(card => {
+    card.addEventListener("click", () => {
+        openLightbox(certificates, Number(card.dataset.cert));
+    });
+});
+
+
+/* =========================================================
+   9. PROJECT CAROUSELS
+   Each carousel is built from the projectSlides list above.
+   - crossfade between images
+   - arrows, dots, swipe, keyboard
+   - autoplay only while visible, pauses on hover
+   ========================================================= */
+document.querySelectorAll(".carousel").forEach(carousel => {
+
+    const project = carousel.dataset.project;
+    const images = projectSlides[project];
+    let current = 0;
+    let timer = null;
+    let isVisible = false;
+    let isHovered = false;
+
+    // Build the HTML for slides, buttons, dots
+    carousel.innerHTML = `
+        <div class="carousel-progress"></div>
+        <div class="slides"></div>
+        <button class="carousel-btn prev" aria-label="Previous image">${ICON_PREV}</button>
+        <button class="carousel-btn next" aria-label="Next image">${ICON_NEXT}</button>
+        <div class="carousel-bar">
+            <div class="dots"></div>
+            <div class="carousel-meta">
+                <span class="counter">1 / ${images.length}</span>
+                <button class="expand-btn" aria-label="View larger">${ICON_EXPAND}</button>
+            </div>
+        </div>
+    `;
+    carousel.tabIndex = 0;
+
+    const slidesBox = carousel.querySelector(".slides");
+    const dotsBox = carousel.querySelector(".dots");
+    const counter = carousel.querySelector(".counter");
+    const progressBar = carousel.querySelector(".carousel-progress");
+    progressBar.style.setProperty("--duration", SLIDE_DURATION + "ms");
+
+    images.forEach((src, i) => {
+        const img = document.createElement("img");
+        img.className = "slide" + (i === 0 ? " active" : "");
+        img.alt = `${projectNames[project]} screenshot ${i + 1}`;
+        img.loading = i === 0 ? "eager" : "lazy";
+        img.draggable = false;
+        setImageSource(img, src);
+        img.addEventListener("click", () => openPreview());
+        slidesBox.appendChild(img);
+
+        const dot = document.createElement("button");
+        dot.className = "dot-btn" + (i === 0 ? " active" : "");
+        dot.setAttribute("aria-label", `Show image ${i + 1}`);
+        dot.addEventListener("click", () => goTo(i));
+        dotsBox.appendChild(dot);
+    });
+
+    const slides = slidesBox.querySelectorAll(".slide");
+    const dots = dotsBox.querySelectorAll(".dot-btn");
+
+    function goTo(index){
+        slides[current].classList.remove("active");
+        dots[current].classList.remove("active");
+
+        current = (index + images.length) % images.length;
+
+        slides[current].classList.add("active");
+        dots[current].classList.add("active");
+        counter.textContent = `${current + 1} / ${images.length}`;
+
+        restartAutoplay();
+    }
+
+    function openPreview(){
+        const items = images.map((src, i) => ({
+            src,
+            caption: `${projectNames[project]} — image ${i + 1}`
+        }));
+        stopAutoplay();
+        openLightbox(items, current);
+    }
+
+    // ----- Autoplay -----
+    function stopAutoplay(){
+        clearTimeout(timer);
+        progressBar.classList.remove("run");
+    }
+
+    function restartAutoplay(){
+        stopAutoplay();
+        if(reduceMotion || !isVisible || isHovered) return;
+
+        // Restart the CSS progress animation
+        void progressBar.offsetWidth;
+        progressBar.classList.add("run");
+
+        timer = setTimeout(() => goTo(current + 1), SLIDE_DURATION);
+    }
+
+    carousel.querySelector(".prev").addEventListener("click", () => goTo(current - 1));
+    carousel.querySelector(".next").addEventListener("click", () => goTo(current + 1));
+    carousel.querySelector(".expand-btn").addEventListener("click", openPreview);
+
+    carousel.addEventListener("mouseenter", () => { isHovered = true; stopAutoplay(); });
+    carousel.addEventListener("mouseleave", () => { isHovered = false; restartAutoplay(); });
+
+    // Keyboard arrows when the carousel is focused
+    carousel.addEventListener("keydown", e => {
+        if(e.key === "ArrowLeft") goTo(current - 1);
+        if(e.key === "ArrowRight") goTo(current + 1);
+    });
+
+    // Swipe on phones/tablets
+    let touchStartX = 0;
+    carousel.addEventListener("touchstart", e => {
+        touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    carousel.addEventListener("touchend", e => {
+        const diff = e.changedTouches[0].clientX - touchStartX;
+        if(Math.abs(diff) > 40) goTo(current + (diff < 0 ? 1 : -1));
+    });
+
+    // Only autoplay while the carousel is on screen
+    new IntersectionObserver(entries => {
+        isVisible = entries[0].isIntersecting;
+        isVisible ? restartAutoplay() : stopAutoplay();
+    }, { threshold: 0.4 }).observe(carousel);
+
+    // Resume when the preview is closed
+    lightbox.addEventListener("transitionend", () => {
+        if(!lightbox.classList.contains("open")) restartAutoplay();
+    });
+});
+
+
+/* =========================================================
+   10. "READ MORE" FOR LONG DESCRIPTIONS
+   ========================================================= */
+document.querySelectorAll(".read-more").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const text = document.getElementById(btn.dataset.target);
+        const expanded = text.classList.toggle("clamp") === false;
+        btn.textContent = expanded ? "Show less" : "Read more";
+        btn.setAttribute("aria-expanded", expanded);
+    });
+});
+
+
+/* =========================================================
+   11. COPY EMAIL BUTTON
+   ========================================================= */
+document.querySelectorAll(".copy-btn").forEach(btn => {
+    btn.addEventListener("click", async () => {
+        try{
+            await navigator.clipboard.writeText(btn.dataset.copy);
+            showToast("Email copied to clipboard");
+        }catch(err){
+            showToast(btn.dataset.copy);
+        }
+    });
+});
+
+
+/* =========================================================
+   12. CUSTOM CURSOR (desktop with a mouse only)
+   ========================================================= */
+if(hasMouse && !reduceMotion){
+    const dot = document.querySelector(".cursor-dot");
+    const ring = document.querySelector(".cursor-ring");
+
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0, ringY = 0;
+
+    window.addEventListener("mousemove", e => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+        document.body.classList.add("cursor-ready");
+    });
+
+    document.addEventListener("mouseleave", () => document.body.classList.remove("cursor-ready"));
+
+    // The ring follows smoothly behind the dot
+    function followMouse(){
+        ringX += (mouseX - ringX) * 0.18;
+        ringY += (mouseY - ringY) * 0.18;
+        ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
+        requestAnimationFrame(followMouse);
+    }
+    followMouse();
+
+    // Grow the ring over clickable things
+    document.addEventListener("mouseover", e => {
+        const clickable = e.target.closest("a, button, .slide, .carousel");
+        document.body.classList.toggle("cursor-hover", Boolean(clickable));
+    });
+}
 </script>
 
 </body>
