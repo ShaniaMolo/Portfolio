@@ -1879,6 +1879,152 @@ body.cursor-hover .cursor-ring{
         transform:none;
     }
 }
+
+/* =========================================================
+   CERTIFICATE SLIDER
+   ========================================================= */
+.cs-track{
+    display:grid;
+}
+
+/* All slides share one grid cell, so the tallest slide sets the height */
+.cs-slide{
+    grid-area:1 / 1;
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:40px;
+    align-items:center;
+    padding:32px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-sm);
+    opacity:0;
+    visibility:hidden;
+    transform:translateX(40px);
+    transition:opacity 0.6s var(--ease), transform 0.6s var(--ease), visibility 0.6s;
+}
+
+.cs-slide.active{
+    opacity:1;
+    visibility:visible;
+    transform:none;
+}
+
+.cs-cert{
+    display:block;
+    width:100%;
+    aspect-ratio:4 / 3;
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:linear-gradient(160deg, var(--sage-50), var(--sage-100));
+    box-shadow:var(--shadow);
+    transition:transform 0.5s var(--ease);
+}
+
+.cs-cert:hover{
+    transform:translateY(-4px);
+}
+
+.cs-cert img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.cs-info h3{
+    font-family:var(--font-display);
+    font-weight:500;
+    font-size:clamp(24px, 2.6vw, 32px);
+    line-height:1.2;
+    margin:12px 0 22px;
+}
+
+.cs-photos{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:12px;
+}
+
+.cs-photos[hidden]{
+    display:none;
+}
+
+.cs-photo{
+    aspect-ratio:1 / 1;
+    border-radius:var(--radius-sm);
+    overflow:hidden;
+    background:var(--sage-50);
+    transition:transform 0.4s var(--ease), box-shadow 0.4s;
+}
+
+.cs-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 0.6s var(--ease);
+}
+
+.cs-photo:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow);
+}
+
+.cs-photo:hover img{
+    transform:scale(1.08);
+}
+
+/* Arrows and dots below the slide */
+.cs-controls{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:22px;
+    margin-top:36px;
+}
+
+.cs-dots{
+    display:flex;
+    gap:8px;
+}
+
+.cs-btn{
+    width:52px;
+    height:52px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:var(--surface);
+    color:var(--sage-700);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow-sm);
+    transition:background 0.3s, color 0.3s, transform 0.4s var(--ease);
+}
+
+.cs-btn:hover{
+    background:var(--sage-600);
+    color:white;
+    transform:translateY(-3px);
+}
+
+.cs-btn svg{
+    width:20px;
+    height:20px;
+}
+
+@media (max-width:860px){
+    .cs-slide{
+        grid-template-columns:1fr;
+        gap:24px;
+        padding:20px;
+    }
+}
+
+@media (max-width:600px){
+    .cs-photos{
+        gap:8px;
+    }
+}
 </style>
 </head>
 
@@ -2159,59 +2305,16 @@ body.cursor-hover .cursor-ring{
         <div class="section-head reveal">
             <span class="eyebrow">Certificates &amp; Achievements</span>
             <h2 class="section-title">Milestones along <em>the way</em></h2>
-            <p class="section-sub">Click any certificate to view it in full.</p>
+            <p class="section-sub">Use the arrows to browse each certificate and the photos from that moment.</p>
         </div>
 
-        <div class="cert-grid">
-
-            <button class="cert-card reveal" style="--delay:0s" data-cert="0">
-                <div class="cert-thumb">
-                    <img src="nc2.jpg" alt="CSS NC II" loading="lazy">
-                    <div class="cert-overlay"><span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
-                        View certificate
-                    </span></div>
-                </div>
-                <div class="cert-info">
-                    <span class="cert-badge">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/></svg>
-                    </span>
-                    <h3>CSS NC II Certificate</h3>
-                </div>
-            </button>
-
-            <button class="cert-card reveal" style="--delay:0.12s" data-cert="1">
-                <div class="cert-thumb">
-                    <img src="bytefest.jpg" alt="ByteFest" loading="lazy">
-                    <div class="cert-overlay"><span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
-                        View certificate
-                    </span></div>
-                </div>
-                <div class="cert-info">
-                    <span class="cert-badge">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
-                    </span>
-                    <h3>ByteFest Certificate-Bench Yelling Champion</h3>
-                </div>
-            </button>
-
-            <button class="cert-card reveal" style="--delay:0.24s" data-cert="2">
-                <div class="cert-thumb">
-                    <img src="filmfest.jpg" alt="Film Fest" loading="lazy">
-                    <div class="cert-overlay"><span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
-                        View certificate
-                    </span></div>
-                </div>
-                <div class="cert-info">
-                    <span class="cert-badge">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg>
-                    </span>
-                    <h3>Film Fest Certificate</h3>
-                </div>
-            </button>
-
+        <div class="cert-slider reveal">
+            <div class="cs-track" id="certTrack"></div>
+            <div class="cs-controls">
+                <button class="cs-btn" id="certPrev" aria-label="Previous certificate"></button>
+                <div class="cs-dots" id="certDots"></div>
+                <button class="cs-btn" id="certNext" aria-label="Next certificate"></button>
+            </div>
         </div>
 
     </div>
@@ -2489,13 +2592,6 @@ const projectNames = {
     runmil: "RUN MIL",
     cisco: "Cisco Infrastructure Design"
 };
-
-// Certificates shown in the image preview
-const certificates = [
-    { src: "nc2.jpg",      caption: "CSS NC II Certificate" },
-    { src: "bytefest.jpg", caption: "ByteFest Certificate-Bench Yelling Champion" },
-    { src: "filmfest.jpg", caption: "Film Fest Certificate" }
-];
 
 // Phrases for the typing effect in the hero (taken from the bio)
 const typingPhrases = [
@@ -2811,13 +2907,6 @@ document.addEventListener("keydown", e => {
     if(e.key === "ArrowRight") stepLightbox(1);
 });
 
-// Certificates open the lightbox
-document.querySelectorAll(".cert-card").forEach(card => {
-    card.addEventListener("click", () => {
-        openLightbox(certificates, Number(card.dataset.cert));
-    });
-});
-
 
 /* =========================================================
    9. PROJECT CAROUSELS
@@ -3015,6 +3104,122 @@ if(hasMouse && !reduceMotion){
         document.body.classList.toggle("cursor-hover", Boolean(clickable));
     });
 }
+
+/* =========================================================
+   CERTIFICATE SLIDER
+   Each certificate has its own extra photos.
+   Use plain file names with no spaces.
+   ========================================================= */
+const certSlides = [
+    {
+        title: "CSS NC II Certificate",
+        cert: "nc2.jpg",
+        photos: ["nc2-photo1.jpg", "nc2-photo2.jpg"]
+    },
+    {
+        title: "ByteFest Certificate-Bench Yelling Champion",
+        cert: "bytefest.jpg",
+        photos: ["bytefest-photo1.jpg", "bytefest-photo2.jpg"]
+    },
+    {
+        title: "Film Fest Certificate",
+        cert: "filmfest.jpg",
+        photos: ["filmfest-photo1.jpg", "filmfest-photo2.jpg"]
+    }
+];
+
+const certTrack = document.getElementById("certTrack");
+const certDots = document.getElementById("certDots");
+const certPrev = document.getElementById("certPrev");
+const certNext = document.getElementById("certNext");
+let certIndex = 0;
+
+certPrev.innerHTML = ICON_PREV;
+certNext.innerHTML = ICON_NEXT;
+
+// Opens the preview: the certificate first, then that certificate's photos
+function openCert(slideIndex, startAt){
+    const item = certSlides[slideIndex];
+    const items = [
+        { src: item.cert, caption: item.title },
+        ...item.photos.map((src, n) => ({
+            src,
+            caption: `${item.title} — photo ${n + 1}`
+        }))
+    ];
+    openLightbox(items, startAt);
+}
+
+// Build one slide, its photo thumbnails and its dot
+certSlides.forEach((item, i) => {
+    const slide = document.createElement("article");
+    slide.className = "cs-slide" + (i === 0 ? " active" : "");
+    slide.innerHTML = `
+        <button class="cs-cert" aria-label="View ${item.title} larger">
+            <img alt="${item.title}">
+        </button>
+        <div class="cs-info">
+            <span class="eyebrow">Certificate ${i + 1} of ${certSlides.length}</span>
+            <h3>${item.title}</h3>
+            <div class="cs-photos" ${item.photos.length ? "" : "hidden"}></div>
+        </div>
+    `;
+
+    setImageSource(slide.querySelector(".cs-cert img"), item.cert);
+    slide.querySelector(".cs-cert").addEventListener("click", () => openCert(i, 0));
+
+    const photosBox = slide.querySelector(".cs-photos");
+    item.photos.forEach((src, n) => {
+        const btn = document.createElement("button");
+        btn.className = "cs-photo";
+        btn.setAttribute("aria-label", `${item.title} photo ${n + 1}`);
+
+        const img = document.createElement("img");
+        img.alt = `${item.title} photo ${n + 1}`;
+        img.loading = "lazy";
+        setImageSource(img, src);
+
+        btn.appendChild(img);
+        btn.addEventListener("click", () => openCert(i, n + 1));
+        photosBox.appendChild(btn);
+    });
+
+    certTrack.appendChild(slide);
+
+    const dot = document.createElement("button");
+    dot.className = "dot-btn" + (i === 0 ? " active" : "");
+    dot.setAttribute("aria-label", `Show certificate ${i + 1}`);
+    dot.addEventListener("click", () => showCert(i));
+    certDots.appendChild(dot);
+});
+
+// Switch to a slide (wraps around at the ends)
+function showCert(index){
+    const slides = certTrack.querySelectorAll(".cs-slide");
+    const dots = certDots.querySelectorAll(".dot-btn");
+
+    slides[certIndex].classList.remove("active");
+    dots[certIndex].classList.remove("active");
+
+    certIndex = (index + certSlides.length) % certSlides.length;
+
+    slides[certIndex].classList.add("active");
+    dots[certIndex].classList.add("active");
+}
+
+certPrev.addEventListener("click", () => showCert(certIndex - 1));
+certNext.addEventListener("click", () => showCert(certIndex + 1));
+
+// Swipe on phones and tablets
+let certTouchX = 0;
+certTrack.addEventListener("touchstart", e => {
+    certTouchX = e.touches[0].clientX;
+}, { passive: true });
+
+certTrack.addEventListener("touchend", e => {
+    const diff = e.changedTouches[0].clientX - certTouchX;
+    if (Math.abs(diff) > 40) showCert(certIndex + (diff < 0 ? 1 : -1));
+});
 </script>
 
 </body>
